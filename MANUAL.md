@@ -1,6 +1,6 @@
 # YANG Paper Reader: Standalone Manual
 
-**Stable Windows release: 0.2.2.** This manual describes the standalone program.
+**Stable Windows release: 0.2.3.** This manual describes the standalone program.
 
 - Start with [README.md](README.md) and [INSTALL_GUIDE.md](INSTALL_GUIDE.md) in the official public repository.
 - Every AI request runs on your own account, through the Claude Code or Codex program you signed in to, and counts on that account.
@@ -20,7 +20,7 @@ Opens and parses a paper.
 - The footer reads Background Parsing, then Tools Ready; the parsing runs on your PC.
 - **Sent:** the DOI, or else the title, first author and year, to Crossref (api.crossref.org); once matched, the journal's name to lab.peptide.ink.
 - **Limit:** a PDF of more than 200 pages, or in a linked or network folder, is not opened.
-- **If it stops:** at Layout Preparation Needs Attention, click Retry Layout.
+- **If it stops:** at Layout Preparation Needs Attention, click Retry Layout, or Continue Without Parsing to read the PDF's own text.
 
 ### Paper Summary
 
@@ -190,11 +190,11 @@ Except for Summary and LaTeX, a request may add one more request with more sourc
 Summarizes one section, or answers about it.
 
 1. Click the small logo button beside a section heading.
-2. Click Summary, or Ask after the full parsing.
+2. Click Summary or Ask.
 
 - Summary adds a card under Summary; Ask opens Ask About This Source and answers under Explanation.
 - **Sent:** Summary sends the section's text and named Figures' and Tables' text and captions.
-- **Sent:** Ask sends its parsed text, Figures it holds or names, and images of such Tables or Equations with unclear parsed text.
+- **Sent:** Ask sends its parsed text, Figures it holds or names, and images of such Tables or Equations with unclear parsed text; before full parsing, the section's text and captions instead.
 - **If it stops:** at Section Is Still Being Prepared, wait until every page's layout is ready.
 
 ### Ask on a Figure, Table or Equation

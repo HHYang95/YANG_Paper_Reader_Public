@@ -1,6 +1,6 @@
 # Install YANG Paper Reader on Windows
 
-**Stable Windows release: 0.2.2.** These instructions apply to the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.2) and its Setup, `YANG_Paper_Reader_Setup_0.2.2.exe`.
+**Stable Windows release: 0.2.3.** These instructions apply to the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.3) and its Setup, `YANG_Paper_Reader_Setup_0.2.3.exe`.
 
 ## 1. Requirements
 
@@ -72,11 +72,11 @@ Install Claude Code or Codex, and sign in.
 
 The Setup installs the program for your Windows account and asks for no administrator rights. Take it and this guide only from the official repository and its release page.
 
-1. The Setup's SHA-256 is 1a2db91191b2dbb1406d62f0cd8e32dcae2c25c6df855f3a77e973f50d27acdd. In PowerShell, run the two lines below; they download the Setup and start it only when its SHA-256 matches.
+1. The Setup's SHA-256 is 4fb3eda98c69f1c9db7c1c2ab1b0196cf49bb0e146269350b24793a0955a2a5d. In PowerShell, run the two lines below; they download the Setup and start it only when its SHA-256 matches.
 
 ```powershell
-Invoke-WebRequest -UseBasicParsing -Uri https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/download/0.2.2/YANG_Paper_Reader_Setup_0.2.2.exe -OutFile .\YANG_Paper_Reader_Setup_0.2.2.exe
-if ((Get-FileHash .\YANG_Paper_Reader_Setup_0.2.2.exe -Algorithm SHA256).Hash -eq '1a2db91191b2dbb1406d62f0cd8e32dcae2c25c6df855f3a77e973f50d27acdd') { Start-Process .\YANG_Paper_Reader_Setup_0.2.2.exe } else { Write-Error 'The SHA-256 does not match. Do not run this file.' }
+Invoke-WebRequest -UseBasicParsing -Uri https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/download/0.2.3/YANG_Paper_Reader_Setup_0.2.3.exe -OutFile .\YANG_Paper_Reader_Setup_0.2.3.exe
+if ((Get-FileHash .\YANG_Paper_Reader_Setup_0.2.3.exe -Algorithm SHA256).Hash -eq '4fb3eda98c69f1c9db7c1c2ab1b0196cf49bb0e146269350b24793a0955a2a5d') { Start-Process .\YANG_Paper_Reader_Setup_0.2.3.exe } else { Write-Error 'The SHA-256 does not match. Do not run this file.' }
 ```
 
 2. If Windows shows "Windows protected your PC" for a Setup whose SHA-256 matched, choose **More info**, then **Run anyway**.
@@ -171,7 +171,7 @@ A new version's Setup installs over the earlier one.
 If you installed an earlier version with the PowerShell installer:
 
 1. Close that Reader.
-2. Install 0.2.2 with the Setup, and give **Parsing Runtime Folder** the runtime folder you already downloaded.
+2. Install 0.2.3 with the Setup, and give **Parsing Runtime Folder** the runtime folder you already downloaded.
 3. Delete the old program folder yourself.
 
 ## 7. Uninstall
