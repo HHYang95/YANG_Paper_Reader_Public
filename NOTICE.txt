@@ -7,7 +7,7 @@ INSTALL_GUIDE.md takes you through the installation.
 
 1. Release status and terms
 
-   This public-edition package is prepared for stable release 0.2.3.
+   This public-edition package is prepared for stable release 0.2.4.
    Consult the official repository and matching GitHub Release for actual
    availability.
    THIRD_PARTY_NOTICES.txt identifies component notices and source access.
@@ -65,9 +65,12 @@ INSTALL_GUIDE.md takes you through the installation.
      around it, as text and images; after the full parsing the parsed text
      around it and the image of a Figure it lies in or names (or of such a
      Table or Equation whose parsed text is unclear).
-   - A Section's Summary sends the text of that section. Ask on a section
-     sends its parsed text and the image of each Figure in it or named in
-     it (and of such a Table or Equation whose parsed text is unclear).
+   - A Section's Summary sends the text of that section. After the full
+     parsing, Ask on a section sends its parsed text and the image of each
+     Figure in it or named in it (and of such a Table or Equation whose
+     parsed text is unclear); if full parsing stopped or could not run, Ask
+     on a section sends the section's embedded text and captions (or the
+     section's original page images on scanned pages with no embedded text).
    - The actions of a Figure, Table or Equation (Ask, LaTeX, Export Data)
      send the element's image cut from the page with its caption and the
      paragraphs that refer to it, as text and images. Ask and LaTeX add the
@@ -159,8 +162,9 @@ INSTALL_GUIDE.md takes you through the installation.
    Preparing Page Layout until the layout of every page is ready. Reading
    opens then. The full parsing goes on in the background (the footer reads
    Background Parsing) and ends with Tools Ready. If the layout cannot be
-   prepared, for example because the parser cannot run on your PC, the PDF
-   stays locked and the Reader offers Retry Layout and Open Another PDF.
+   prepared, for example because the parser cannot run on your PC, the
+   Reader offers Retry Layout, Continue Without Parsing (to read and ask
+   with the PDF's own text without full parsing) and Open Another PDF.
 
 
 4. Recovering a Summary after a runtime or sign-in failure

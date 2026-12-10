@@ -4,7 +4,7 @@ YANG Paper Reader is a standalone Windows application for reading research PDFs,
 
 Watch the 2:30 introduction on YouTube: [YANG Paper Reader](https://www.youtube.com/watch?v=LzsCjgvVZKQ).
 
-**Stable Windows release: 0.2.3.** Use the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.3) and the installation instructions below. Confirm that the release contains its assets before you install. These instructions do not establish successful installation or hardware compatibility on your PC.
+**Stable Windows release: 0.2.4.** Use the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.4) and the installation instructions below. Confirm that the release contains its assets before you install. These instructions do not establish successful installation or hardware compatibility on your PC.
 
 ## Start here
 
@@ -12,7 +12,7 @@ Use this [official repository](https://github.com/HHYang95/YANG_Paper_Reader_Pub
 
 Read the [installation guide](INSTALL_GUIDE.md) and the requirements below. You install the Reader with its Setup.
 
-Download `YANG_Paper_Reader_Setup_0.2.3.exe` from the [0.2.3 release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.3). Its SHA-256 is 4fb3eda98c69f1c9db7c1c2ab1b0196cf49bb0e146269350b24793a0955a2a5d; check it before you run the file, as the two PowerShell lines of the installation guide do. The Setup installs the program for your Windows account without administrator rights. It checks Python, the NVIDIA GPU and its driver, Claude Code or Codex and the free disk space, with a link for a missing tool, and runs the parsing runtime setup at its end. Then start the Reader from the Start menu. The Setup and the program are not code-signed: Windows may ask you to choose More info, then Run anyway, and while Smart App Control is on they cannot run.
+Download `YANG_Paper_Reader_Setup_0.2.4.exe` from the [0.2.4 release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.4). Its SHA-256 is 22c590c7193400f831e95038b78878f4ee50c31c4cc2513556b2f9923e5d395d; check it before you run the file, as the two PowerShell lines of the installation guide do. The Setup installs the program for your Windows account without administrator rights. It checks Python, the NVIDIA GPU and its driver, Claude Code or Codex and the free disk space, with a link for a missing tool, and runs the parsing runtime setup at its end. Then start the Reader from the Start menu. The Setup and the program are not code-signed: Windows may ask you to choose More info, then Run anyway, and while Smart App Control is on they cannot run.
 
 Install Python 3.12 (64-bit), the NVIDIA driver and your AI command-line tool separately, from their official instructions; the Setup does not install them, sign in or start the Reader. The installed program also holds the manual and the installation guide as pages that open in your web browser without an internet connection: User Manual and Install Guide in the Start menu open them, and User Manual in the Reader's Information dialog opens the manual.
 
@@ -46,9 +46,7 @@ YANG Paper Reader parses your PDF on your PC, and your own AI writes every answe
 
 Share the official repository link. When reporting a problem there, include the version, failed stage and exact error, after removing paper content and personal details from logs. Installation checks do not certify every Windows/GPU combination or a successful AI request.
 
-## Changes in 0.2.3
+## Changes in 0.2.4
 
-- Citation matching tolerates common typographic, hyphenation, mathematical-symbol and multi-block OCR variations, anchoring approximate quotations to their PDF block or marking them Check in the paper rather than withholding a supported answer.
-- Multi-turn conversations keep a sliding window of recent turns within the character limit instead of stopping at the limit, and preserve selected visual and coordinate anchors across follow-up turns.
-- Layout or background parsing failures offer Continue Without Parsing so PDF text reading, selection actions, Paper Summary and Section Summary or Ask remain available, and clear stale parsing status banners when parsing finishes.
-- Runtime, timeout, output-size and invalid-JSON failures report plain actionable causes instead of raw parser or process errors.
+- Synchronized `NOTICE.txt` (sections 2 and 3), `MANUAL.md` / `MANUAL.html` (section 6), and the in-app Guide, tooltips, and layout-gate guidance with `Continue Without Parsing` and pre-parsing or scanned-page `Section Ask` fallback introduced in `0.2.3`.
+- Kept the `0.2.3` citation matching, multi-turn conversation budgeting, local parsing backend, and plain-English runtime diagnostics intact with expanded regression coverage.

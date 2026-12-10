@@ -1,6 +1,6 @@
 # YANG Paper Reader: Standalone Manual
 
-**Stable Windows release: 0.2.3.** This manual describes the standalone program.
+**Stable Windows release: 0.2.4.** This manual describes the standalone program.
 
 - Start with [README.md](README.md) and [INSTALL_GUIDE.md](INSTALL_GUIDE.md) in the official public repository.
 - Every AI request runs on your own account, through the Claude Code or Codex program you signed in to, and counts on that account.
@@ -192,9 +192,9 @@ Summarizes one section, or answers about it.
 1. Click the small logo button beside a section heading.
 2. Click Summary or Ask.
 
-- Summary adds a card under Summary; Ask opens Ask About This Source and answers under Explanation.
+- Summary adds a card under Summary; Ask, offered once full parsing finishes or stops, opens Ask About This Source and answers under Explanation.
 - **Sent:** Summary sends the section's text and named Figures' and Tables' text and captions.
-- **Sent:** Ask sends its parsed text, Figures it holds or names, and images of such Tables or Equations with unclear parsed text; before full parsing, the section's text and captions instead.
+- **Sent:** after the full parsing, Ask sends its parsed text, Figures it holds or names, and images of such Tables or Equations with unclear parsed text; if full parsing stopped or could not run, the section's text and captions instead (or the section's original page images on scanned pages with no embedded text).
 - **If it stops:** at Section Is Still Being Prepared, wait until every page's layout is ready.
 
 ### Ask on a Figure, Table or Equation
