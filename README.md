@@ -4,7 +4,7 @@ YANG Paper Reader is a standalone Windows application for reading research PDFs,
 
 Watch the 2:30 introduction on YouTube: [YANG Paper Reader](https://www.youtube.com/watch?v=LzsCjgvVZKQ).
 
-**Stable Windows release: 0.2.5.** Use the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.5) and the installation instructions below. Confirm that the release contains its assets before you install. These instructions do not establish successful installation or hardware compatibility on your PC.
+**Stable Windows release: 0.2.6.** Use the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.6) and the installation instructions below. Confirm that the release contains its assets before you install. These instructions do not establish successful installation or hardware compatibility on your PC.
 
 ## Start here
 
@@ -12,7 +12,7 @@ Use this [official repository](https://github.com/HHYang95/YANG_Paper_Reader_Pub
 
 Read the [installation guide](INSTALL_GUIDE.md) and the requirements below. You install the Reader with its Setup.
 
-Download `YANG_Paper_Reader_Setup_0.2.5.exe` from the [0.2.5 release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.5). Its SHA-256 is dbe287dbaa917489abdefe540810f4b632151ee385367d4d8504f549005bcf36; check it before you run the file, as the two PowerShell lines of the installation guide do. The Setup installs the program for your Windows account without administrator rights. It checks Python, the NVIDIA GPU and its driver, Claude Code, Codex or Gemini (Antigravity CLI) and the free disk space, with a link for a missing tool, and runs the parsing runtime setup at its end. Then start the Reader from the Start menu. The Setup and the program are not code-signed: Windows may ask you to choose More info, then Run anyway, and while Smart App Control is on they cannot run.
+Download `YANG_Paper_Reader_Setup_0.2.6.exe` from the [0.2.6 release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.6). Its SHA-256 is 283eb679214735ec846a99026a42f6452b527ccde26d3b1f12cbc037444e8f47; check it before you run the file, as the two PowerShell lines of the installation guide do. The Setup installs the program for your Windows account without administrator rights. It checks Python, the NVIDIA GPU and its driver, Claude Code, Codex or Gemini (Antigravity CLI) and the free disk space, with a link for a missing tool, and runs the parsing runtime setup at its end. Then start the Reader from the Start menu. The Setup and the program are not code-signed: Windows may ask you to choose More info, then Run anyway, and while Smart App Control is on they cannot run.
 
 Install Python 3.12 (64-bit), the NVIDIA driver and your AI command-line tool separately, from their official instructions; the Setup does not install them, sign in or start the Reader. The installed program also holds the manual and the installation guide as pages that open in your web browser without an internet connection: User Manual and Install Guide in the Start menu open them, and User Manual in the Reader's Information dialog opens the manual.
 
@@ -46,16 +46,8 @@ YANG Paper Reader parses your PDF on your PC, and your own AI writes every answe
 
 Share the official repository link. When reporting a problem there, include the version, failed stage and exact error, after removing paper content and personal details from logs. Installation checks do not certify every Windows/GPU combination or a successful AI request.
 
-## Changes in 0.2.5
+## Changes in 0.2.6
 
-- Preview captured images, see the active model and retry stopped answers in the same card.
-- Start Background Parsing from General Settings without reopening the paper.
-- Browse the Guide and FAQ by section. See Fit Width state, capture an area and edit notes without the panel shifting.
-- Start Paper Summary manually by default. You can enable automatic summaries in General Settings.
-- Check available models at startup and keep the history panel steady while bookmarking.
-- Choose Gemini via Antigravity CLI or browse the models reported by Claude Code and Codex.
-- Use the YANG application icon and read shorter prompts in empty history panels.
-- Ask a question about the entire paper and continue from its answer.
-- Find earlier papers from Recent PDFs. A failed open keeps the current paper in view.
-- Check flagged passages against the original page and return to the same passage.
-- Resize panels and move between displays while reading. Long answer histories reuse unchanged cards.
+- The section menu closes when you choose Summary.
+- Retry keeps the original card for an unchanged section, figure, table or equation, even after you reopen the paper.
+- Reader checks the format of AI results before saving highlights.

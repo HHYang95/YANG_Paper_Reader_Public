@@ -1,6 +1,6 @@
 # Install YANG Paper Reader on Windows
 
-**Stable Windows release: 0.2.5.** These instructions apply to the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.5) and its Setup, `YANG_Paper_Reader_Setup_0.2.5.exe`.
+**Stable Windows release: 0.2.6.** These instructions apply to the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.6) and its Setup, `YANG_Paper_Reader_Setup_0.2.6.exe`.
 
 ## 1. Requirements
 
@@ -72,11 +72,11 @@ Install Claude Code, Codex or Gemini (Antigravity CLI), and sign in.
 
 The Setup installs the program for your Windows account and asks for no administrator rights. Take it and this guide only from the official repository and its release page.
 
-1. The Setup's SHA-256 is dbe287dbaa917489abdefe540810f4b632151ee385367d4d8504f549005bcf36. In PowerShell, run the two lines below; they download the Setup and start it only when its SHA-256 matches.
+1. The Setup's SHA-256 is 283eb679214735ec846a99026a42f6452b527ccde26d3b1f12cbc037444e8f47. In PowerShell, run the two lines below; they download the Setup and start it only when its SHA-256 matches.
 
 ```powershell
-Invoke-WebRequest -UseBasicParsing -Uri https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/download/0.2.5/YANG_Paper_Reader_Setup_0.2.5.exe -OutFile .\YANG_Paper_Reader_Setup_0.2.5.exe
-if ((Get-FileHash .\YANG_Paper_Reader_Setup_0.2.5.exe -Algorithm SHA256).Hash -eq 'dbe287dbaa917489abdefe540810f4b632151ee385367d4d8504f549005bcf36') { Start-Process .\YANG_Paper_Reader_Setup_0.2.5.exe } else { Write-Error 'The SHA-256 does not match. Do not run this file.' }
+Invoke-WebRequest -UseBasicParsing -Uri https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/download/0.2.6/YANG_Paper_Reader_Setup_0.2.6.exe -OutFile .\YANG_Paper_Reader_Setup_0.2.6.exe
+if ((Get-FileHash .\YANG_Paper_Reader_Setup_0.2.6.exe -Algorithm SHA256).Hash -eq '283eb679214735ec846a99026a42f6452b527ccde26d3b1f12cbc037444e8f47') { Start-Process .\YANG_Paper_Reader_Setup_0.2.6.exe } else { Write-Error 'The SHA-256 does not match. Do not run this file.' }
 ```
 
 2. If Windows shows "Windows protected your PC" for a Setup whose SHA-256 matched, choose **More info**, then **Run anyway**.
@@ -171,7 +171,7 @@ A new version's Setup installs over the earlier one.
 If you installed an earlier version with the PowerShell installer:
 
 1. Close that Reader.
-2. Install 0.2.5 with the Setup, and give **Parsing Runtime Folder** the runtime folder you already downloaded.
+2. Install 0.2.6 with the Setup, and give **Parsing Runtime Folder** the runtime folder you already downloaded.
 3. Delete the old program folder yourself.
 
 ## 7. Uninstall
