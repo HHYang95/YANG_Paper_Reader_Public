@@ -18,7 +18,7 @@
   #define AppTitle "YANG Paper Reader"
 #endif
 #ifndef AppVersion
-  #define AppVersion "0.2.4"
+  #define AppVersion "0.2.5"
 #endif
 #ifndef ProductDir
   #error Define ProductDir: the folder of the program to install.
@@ -84,6 +84,7 @@ const
   PythonLink = 'https://www.python.org/downloads/release/python-31210/';
   DriverLink = 'https://www.nvidia.com/en-us/drivers/';
   ClaudeLink = 'https://code.claude.com/docs/en/setup#install-on-native-windows';
+  GeminiLink = 'https://antigravity.google/docs/getting-started/?tab=cli';
   CodexLink = 'https://developers.openai.com/codex/cli/';
   PythonProbe = ' -c "import sys;print(sys.version.split()[0],sys.maxsize.bit_length()+1)"';
 
@@ -345,7 +346,7 @@ end;
 
 procedure CheckAi;
 var
-  Home, Npm, Rest, Folder, PathDirs, CodexDirs, Claude, Codex, Found: String;
+  Home, Npm, Rest, Folder, PathDirs, CodexDirs, Claude, Codex, Gemini, Found: String;
   Count: Integer;
 begin
   { The places the Reader looks: each tool's installer place, the npm global package, then each PATH folder. }
@@ -370,17 +371,22 @@ begin
   Claude := FileSearch('claude.exe', Npm + '\node_modules\@anthropic-ai\claude-code\bin;' + Home + '\.local\bin;' + PathDirs);
   Codex := FileSearch('codex.exe', GetEnv('LOCALAPPDATA') + '\Programs\OpenAI\Codex\bin;' +
     Npm + '\node_modules\@openai\codex\vendor\x86_64-pc-windows-msvc\codex;' + PathDirs + CodexNpmDirs(Npm) + CodexDirs);
-  if (Claude <> '') and (Codex <> '') then
-    Found := 'Claude Code and Codex'
-  else if Claude <> '' then
-    Found := 'Claude Code'
+  Gemini := FileSearch('agy.exe', GetEnv('LOCALAPPDATA') + '\agy\bin;' + PathDirs);
+  Found := '';
+  if Claude <> '' then Found := 'Claude Code';
+  if Codex <> '' then begin
+    if Found <> '' then Found := Found + ', ';
+    Found := Found + 'Codex';
+  end;
+  if Gemini <> '' then begin
+    if Found <> '' then Found := Found + ', ';
+    Found := Found + 'Gemini (Antigravity CLI)';
+  end;
+  if Found = '' then
+    ShowRow(2, 'AI requires Claude Code, Codex or Antigravity CLI. None found. You can install one and sign in later.',
+      '<a href="' + ClaudeLink + '">Claude Code</a>   <a href="' + CodexLink + '">Codex</a>   <a href="' + GeminiLink + '">Antigravity CLI</a>')
   else
-    Found := 'Codex';
-  if (Claude = '') and (Codex = '') then
-    ShowRow(2, 'Claude Code 2.1.330 or newer, or Codex 0.171.0 or newer: neither was found. AI requests need one of them, signed in with your own account.',
-      '<a href="' + ClaudeLink + '">Get Claude Code</a>   <a href="' + CodexLink + '">Get Codex</a>')
-  else
-    ShowRow(2, 'Claude Code 2.1.330 or newer, or Codex 0.171.0 or newer: found ' + Found + '. The Reader checks the version in AI Settings.', '');
+    ShowRow(2, 'Found ' + Found + '. Check version and sign-in in AI Settings.', '');
 end;
 
 procedure CheckDisk;

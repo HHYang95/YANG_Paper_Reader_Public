@@ -7,7 +7,7 @@ INSTALL_GUIDE.md takes you through the installation.
 
 1. Release status and terms
 
-   This public-edition package is prepared for stable release 0.2.4.
+   This public-edition package is prepared for stable release 0.2.5.
    Consult the official repository and matching GitHub Release for actual
    availability.
    THIRD_PARTY_NOTICES.txt identifies component notices and source access.
@@ -29,12 +29,11 @@ INSTALL_GUIDE.md takes you through the installation.
 2. What is sent where
 
    To your AI provider, through your own account. The Reader uses the
-   Claude Code or Codex program installed on your PC, signed in with your own
-   account. Anthropic (for Claude Code) or OpenAI (for Codex) receives each
+   Claude Code, Codex or Gemini (Antigravity CLI) program installed on your PC, signed in with your own
+   account. Your selected service (Anthropic, OpenAI or Google Antigravity) receives each
    request under your account's terms, and the use counts on your account.
-   The Reader stores no sign-in details.
-   - While Start the Paper Summary by itself is on in General Settings, as it
-     is at first, the Reader sends a Paper Summary request by itself for a PDF
+   The Reader stores no sign-in details. At startup the Reader checks the installed programs, sign-in and model lists. These checks may contact the service for each detected program, even when another provider is selected. The Antigravity CLI checks account availability with its usage command. No paper or question is sent by those checks. A selected model may require separate account access. The runtime may retain session records under its own settings.
+   - Automatic Paper Summary is off by default. If enabled in General Settings, the Reader sends a Paper Summary request by itself for a PDF
      for which no Paper Summary was tried and none exists: when you open it,
      at its first open or a later one; when you turn the switch on while it is
      open; and right after Reset sets aside its reading records that could not
@@ -59,6 +58,12 @@ INSTALL_GUIDE.md takes you through the installation.
      completed, queued or running, sends one Paper Summary request on each
      press: the parsed text of every page after the full parsing, and
      otherwise the text of every page, without page images in either case.
+   - Ask Whole Paper sends your question and text from every page.
+     It uses parsed text after full parsing and embedded text otherwise.
+     Naming a numbered figure or table can include its original image
+     in the first request after full parsing. A missing or ambiguous
+     image, unreadable page or more than 48 pages and requested images
+     combined can block the request. Use Capture Area for a smaller source.
    - Translate sends the text you selected together with its image cut from
      the page. Ask on a selection sends your question and the text you
      selected: before the full parsing also its image and the paragraphs
@@ -69,7 +74,7 @@ INSTALL_GUIDE.md takes you through the installation.
      parsing, Ask on a section sends its parsed text and the image of each
      Figure in it or named in it (and of such a Table or Equation whose
      parsed text is unclear); if full parsing stopped or could not run, Ask
-     on a section sends the section's embedded text and captions (or the
+     on a section sends the section's embedded text and captions Reader can identify (or the
      section's original page images on scanned pages with no embedded text).
    - The actions of a Figure, Table or Equation (Ask, LaTeX, Export Data)
      send the element's image cut from the page with its caption and the
@@ -149,7 +154,7 @@ INSTALL_GUIDE.md takes you through the installation.
    may be redirected to other download hosts that Hugging Face uses.
    Each model request names the program to the server with the text
    YANG-Reader-Model-Staging/1 (its User-Agent). The installers of Python,
-   Claude Code and Codex that the guide names contact their own vendors.
+   Claude Code, Codex and Antigravity CLI contact their own vendors.
 
    The Reader sends nothing to Hyeon-Ho Yang. A click on the homepage makes
    your web browser load that page from his site; the Reader gives the
@@ -207,7 +212,7 @@ INSTALL_GUIDE.md takes you through the installation.
    figures are minimums and a recommendation, not a guarantee for every
    paper or PC.
 
-   AI runtime. Claude Code 2.1.330 or newer, or Codex 0.171.0 or newer,
+   AI runtime. Claude Code 2.1.330 or newer, Codex 0.171.0 or newer, or Antigravity CLI 1.5.28 or newer,
    installed on your PC and signed in with your own account. The Reader looks
    in each program's installer folder, its npm global package and every
    folder of PATH, and AI Settings lists where it looked. Without one, the

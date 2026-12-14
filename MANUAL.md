@@ -1,13 +1,45 @@
 # YANG Paper Reader: Standalone Manual
 
-**Stable Windows release: 0.2.4.** This manual describes the standalone program.
+**Stable Windows release: 0.2.5.** This manual describes the standalone program.
 
 - Start with [README.md](README.md) and [INSTALL_GUIDE.md](INSTALL_GUIDE.md) in the official public repository.
-- Every AI request runs on your own account, through the Claude Code or Codex program you signed in to, and counts on that account.
+- Every AI request runs on your own account, through the Claude Code, Codex or Gemini (Antigravity CLI) program you signed in to, and counts on that account.
 - This manual is also installed as MANUAL.html; User Manual, in the Start menu and the Information dialog, opens it in your web browser.
 - Read LICENSE.txt, NOTICE.txt and THIRD_PARTY_NOTICES.txt in the program folder; the Setup's script has its own AGPL-3.0-or-later [license](install/COPYING) and [scope](install/LICENSE-SCOPE.md).
 
 ## 1. Open a paper
+
+### Capture and check an image
+
+Choose Capture Area and select a rectangle on one page. Ask shows a preview before you send the question. Open Selected Source to see it again. View Source and an image link in Sources outline the original region. Deleting the card removes its preview.
+
+### Follow a request
+
+The answer card and its window show the model assigned to the request. Changing settings affects future requests. Gemini starts at medium when the model supports it. Retry uses your current settings and updates the same card. It sends a new request and may incur a charge. If later turns depend on the old result, start a new conversation.
+
+### Ask Whole Paper
+
+Choose Ask Whole Paper below the five-sentence summary or press Ctrl+Shift+A. The first request includes your question and text from every page. Reader uses parsed text when ready and embedded text otherwise. If you name a numbered figure or table, Reader can include its original image in that first request after full parsing. Unreadable pages, an image that cannot be uniquely identified, or more than 48 pages and requested images combined can block submission. Use Capture Area for a smaller source. A supplemental request may include page images. Open the answer under Explanation to continue the conversation.
+
+### Reading controls
+
+A blue Fit Width button follows the pane width. Select a zoom level to leave Fit Width. When a page is visible after initial layout, use Capture Area while Background Parsing runs. Drag or choose two corners on one page. Choose Ask or Copy Image. Press Escape to cancel.
+
+### Parsing and notes
+
+If parsing did not start or you cleared this PDF’s parsing data, choose Start Background Parsing in General Settings. Choose Edit Note on a manual highlight or note to add or revise its text. For help, pick a section in the Guide or FAQ.
+
+### Find a paper
+
+Open Recent PDFs and choose Papers to search beyond the recent list. Open a result to resume reading. If a file cannot be opened, the current paper stays available.
+
+### Check a passage
+
+In Parsed Text, use the review filter to find passages that need attention. Choose View Original to check the page and return to the same passage. A review flag can mean the text could not be compared. It does not establish an error.
+
+### Adjust the reading area
+
+Drag a panel divider to adjust the space for reading. As the window narrows, use the panel controls to switch views. Press Ctrl+Shift+F to toggle Focus Mode.
 
 ### Open PDF
 
@@ -24,9 +56,9 @@ Opens and parses a paper.
 
 ### Paper Summary
 
-Your AI summarizes each new paper.
+Make Paper Summary requests one summary. Automatic summaries are off by default.
 
-1. Leave Start the Paper Summary by itself on in General Settings, as at first.
+1. To request summaries automatically, turn on Start the Paper Summary by itself in General Settings.
 
 - The Paper Summary appears as a card under Summary in Assistance & Notes.
 - After the full parsing, one Summary Update checks it and fills what it lacks.
@@ -179,7 +211,7 @@ Saves your own note on the selection.
 1. Click Note.
 2. Type the note in Source Note and press Enter.
 
-- The note goes under Notes; Edit, in its Request Details, changes it.
+- The note appears under Notes. Select Edit Note in Request Details to change it.
 
 ## 6. Sections, Figures, Tables and Equations
 
@@ -194,7 +226,7 @@ Summarizes one section, or answers about it.
 
 - Summary adds a card under Summary; Ask, offered once full parsing finishes or stops, opens Ask About This Source and answers under Explanation.
 - **Sent:** Summary sends the section's text and named Figures' and Tables' text and captions.
-- **Sent:** after the full parsing, Ask sends its parsed text, Figures it holds or names, and images of such Tables or Equations with unclear parsed text; if full parsing stopped or could not run, the section's text and captions instead (or the section's original page images on scanned pages with no embedded text).
+- **Sent:** after the full parsing, Ask sends its parsed text, Figures it holds or names, and images of such Tables or Equations with unclear parsed text; if full parsing stopped or could not run, the section's text and captions Reader can identify instead (or the section's original page images on scanned pages with no embedded text).
 - **If it stops:** at Section Is Still Being Prepared, wait until every page's layout is ready.
 
 ### Ask on a Figure, Table or Equation
@@ -286,9 +318,9 @@ Sends a failed or stopped request again.
 
 1. Open the card and read the reason.
 2. If the reason names the runtime, check it in AI Settings.
-3. Click Retry.
+3. Choose Retry when offered. A failed Paper Summary uses its separate recovery option.
 
-- Cancel on a running card stops it.
+- Cancel requests a stop. Wait for Request Stopped. If the AI queue is paused, check Workspace. Retry is unavailable while a stop remains unconfirmed.
 - **Sent:** a new request to the selected AI provider, which may incur a charge.
 
 ### Reset
@@ -343,9 +375,9 @@ Chooses the AI program, model and answer language.
 2. Choose the Runtime, Model, Effort and Answer Language.
 3. Click Save.
 
-- On first use the Reader selects Codex if both programs are found, else the one found.
-- **Detected · Sign-in not checked** means the command-line tool passed its version check. If a request reports a sign-in error, sign in to that selected tool with the intended account, then retry. With several browser accounts, check the account on the sign-in page.
-- **If it stops:** if the runtime is Unavailable, install or update Claude Code or Codex (INSTALL_GUIDE.md, section 2) and sign in.
+- At startup, the Reader checks installed programs, accounts and model lists. Without saved settings it chooses the newest available GPT Sol, then Claude Sonnet, then Gemini Neon. If none connects, install a supported program, sign in and reopen AI Settings. Reopen AI Settings after a runtime update to refresh the available models and effort levels. A model in the list may still require account access. Flash models are excluded.
+- **Connected** means the program passed the version, account and model list checks. It does not guarantee access to every model. If a request reports a sign-in error, sign in to that selected tool with the intended account, then retry. With several browser accounts, check the account on the sign-in page.
+- **If it stops:** if the runtime is Unavailable, install or update Claude Code, Codex or Gemini (Antigravity CLI) (INSTALL_GUIDE.md, section 2) and sign in.
 
 ### General Settings
 
@@ -386,5 +418,5 @@ Clears parsing data kept on your PC.
 1. Click Parsing Data in the footer.
 2. Choose Clear Current PDF, Clear Selected or Clear All Parsing Data.
 
-- Original PDFs, notes and conversations stay; a cleared paper is parsed again when it next opens.
+- Original PDFs, notes and conversations stay. You can restart parsing in General Settings or reopen the PDF.
 - **If it stops:** if parsing or assistance is still active, wait, then clear again.

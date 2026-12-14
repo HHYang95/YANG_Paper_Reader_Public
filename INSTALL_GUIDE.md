@@ -1,6 +1,6 @@
 # Install YANG Paper Reader on Windows
 
-**Stable Windows release: 0.2.4.** These instructions apply to the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.4) and its Setup, `YANG_Paper_Reader_Setup_0.2.4.exe`.
+**Stable Windows release: 0.2.5.** These instructions apply to the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.5) and its Setup, `YANG_Paper_Reader_Setup_0.2.5.exe`.
 
 ## 1. Requirements
 
@@ -10,7 +10,7 @@
 | Python | Python 3.12, 64-bit, from python.org |
 | GPU | An NVIDIA GPU of compute capability 8.0 or higher, which supports bfloat16 (bf16), such as the GeForce RTX 30, 40 or 50 series |
 | GPU driver | NVIDIA driver 576.02 or newer, the driver NVIDIA lists for CUDA 12.9 |
-| AI tool | Claude Code 2.1.330 or newer, or Codex 0.171.0 or newer, signed in with your own account |
+| AI tool | Claude Code 2.1.330 or newer, Codex 0.171.0 or newer, or Antigravity CLI 1.5.28 or newer, signed in with your own account |
 | Memory | 4 GB of RAM |
 | Disk | About 12 GB of free disk space for the program and the parsing runtime |
 | Network | An internet connection during setup and for AI requests |
@@ -58,25 +58,25 @@ nvidia-smi
 
 ### Your AI tool and account
 
-Install Claude Code or Codex, and sign in.
+Install Claude Code, Codex or Gemini (Antigravity CLI), and sign in.
 
 1. Follow the vendor's current procedure: [Claude Code's native Windows setup](https://code.claude.com/docs/en/setup#install-on-native-windows) or [OpenAI's Codex CLI instructions](https://developers.openai.com/codex/cli/).
-2. Check it with `claude --version` or `codex --version`.
+2. For Gemini, install [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli), run agy --version and agy models, and sign in. For the other runtimes, check with `claude --version` or `codex --version`.
 3. Sign in yourself through the vendor's flow.
 
-- A browser login or desktop application alone does not establish that the Reader finds the command-line tool. A version check or **Detected** in AI Settings does not verify sign-in.
+- A browser login or desktop application alone does not establish that the Reader finds the command-line tool. A version check alone does not verify sign-in. Open AI Settings to check the account and model list.
 - With several browser accounts, check that the vendor's sign-in page uses the account you intend to use in the selected command-line tool. If a Reader request reports a sign-in error, sign in to that tool again and retry.
-- **Limit:** with Claude Code older than 2.1.330 or Codex older than 0.171.0, AI Settings asks for an update; no AI request goes through it.
+- **Limit:** with Claude Code older than 2.1.330, Codex older than 0.171.0 or Antigravity CLI older than 1.5.28, AI Settings asks for an update; no AI request goes through it.
 
 ## 3. Install with the Setup
 
 The Setup installs the program for your Windows account and asks for no administrator rights. Take it and this guide only from the official repository and its release page.
 
-1. The Setup's SHA-256 is 22c590c7193400f831e95038b78878f4ee50c31c4cc2513556b2f9923e5d395d. In PowerShell, run the two lines below; they download the Setup and start it only when its SHA-256 matches.
+1. The Setup's SHA-256 is dbe287dbaa917489abdefe540810f4b632151ee385367d4d8504f549005bcf36. In PowerShell, run the two lines below; they download the Setup and start it only when its SHA-256 matches.
 
 ```powershell
-Invoke-WebRequest -UseBasicParsing -Uri https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/download/0.2.4/YANG_Paper_Reader_Setup_0.2.4.exe -OutFile .\YANG_Paper_Reader_Setup_0.2.4.exe
-if ((Get-FileHash .\YANG_Paper_Reader_Setup_0.2.4.exe -Algorithm SHA256).Hash -eq '22c590c7193400f831e95038b78878f4ee50c31c4cc2513556b2f9923e5d395d') { Start-Process .\YANG_Paper_Reader_Setup_0.2.4.exe } else { Write-Error 'The SHA-256 does not match. Do not run this file.' }
+Invoke-WebRequest -UseBasicParsing -Uri https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/download/0.2.5/YANG_Paper_Reader_Setup_0.2.5.exe -OutFile .\YANG_Paper_Reader_Setup_0.2.5.exe
+if ((Get-FileHash .\YANG_Paper_Reader_Setup_0.2.5.exe -Algorithm SHA256).Hash -eq 'dbe287dbaa917489abdefe540810f4b632151ee385367d4d8504f549005bcf36') { Start-Process .\YANG_Paper_Reader_Setup_0.2.5.exe } else { Write-Error 'The SHA-256 does not match. Do not run this file.' }
 ```
 
 2. If Windows shows "Windows protected your PC" for a Setup whose SHA-256 matched, choose **More info**, then **Run anyway**.
@@ -120,10 +120,10 @@ Check the Reader once before the first paper.
 Decide what opening a paper may send.
 
 1. Choose a paper you may transmit, and accept the account usage before you open it.
-2. To send neither summary by itself, turn off **Start the Paper Summary by itself** in **General Settings** before you open a paper.
+2. Automatic summaries are off by default. To keep them off, leave **Start the Paper Summary by itself** off in **General Settings**.
 3. Read section 1 of the [manual](MANUAL.md).
 
-- **Sent:** opening a new PDF, with the switch on as at first, can send every page's text for a Paper Summary.
+- **Sent:** opening a new PDF, only if you enable the switch, can send every page's text for a Paper Summary.
 - **Sent:** then parsed text and selected source images for a Summary Update, both through your own AI account.
 - **Sent:** bibliographic details go to public lookup services.
 
@@ -171,7 +171,7 @@ A new version's Setup installs over the earlier one.
 If you installed an earlier version with the PowerShell installer:
 
 1. Close that Reader.
-2. Install 0.2.4 with the Setup, and give **Parsing Runtime Folder** the runtime folder you already downloaded.
+2. Install 0.2.5 with the Setup, and give **Parsing Runtime Folder** the runtime folder you already downloaded.
 3. Delete the old program folder yourself.
 
 ## 7. Uninstall
