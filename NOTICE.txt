@@ -7,7 +7,7 @@ INSTALL_GUIDE.md takes you through the installation.
 
 1. Release status and terms
 
-   This public-edition package is prepared for stable release 0.2.6.
+   This public-edition package is prepared for stable release 0.2.7.
    Consult the official repository and matching GitHub Release for actual
    availability.
    THIRD_PARTY_NOTICES.txt identifies component notices and source access.
@@ -29,11 +29,20 @@ INSTALL_GUIDE.md takes you through the installation.
 2. What is sent where
 
    To your AI provider, through your own account. The Reader uses the
-   Claude Code, Codex or Gemini (Antigravity CLI) program installed on your PC, signed in with your own
-   account. Your selected service (Anthropic, OpenAI or Google Antigravity) receives each
+   Claude Code, Codex or Gemini (Antigravity CLI) program installed on your
+   PC, signed in with your own
+   account. Your selected service (Anthropic, OpenAI or Google Antigravity)
+   receives each
    request under your account's terms, and the use counts on your account.
-   The Reader stores no sign-in details. At startup the Reader checks the installed programs, sign-in and model lists. These checks may contact the service for each detected program, even when another provider is selected. The Antigravity CLI checks account availability with its usage command. No paper or question is sent by those checks. A selected model may require separate account access. The runtime may retain session records under its own settings.
-   - Automatic Paper Summary is off by default. If enabled in General Settings, the Reader sends a Paper Summary request by itself for a PDF
+   The Reader stores no sign-in details. At startup the Reader checks the
+   installed programs, sign-in and model lists. These checks may contact the
+   service for each detected program, even when another provider is
+   selected. The Antigravity CLI checks account availability with its usage
+   command. No paper or question is sent by those checks. A selected model
+   may require separate account access. The runtime may retain session
+   records under its own settings.
+   - Automatic Paper Summary is off by default. If enabled in General
+     Settings, the Reader sends a Paper Summary request by itself for a PDF
      for which no Paper Summary was tried and none exists: when you open it,
      at its first open or a later one; when you turn the switch on while it is
      open; and right after Reset sets aside its reading records that could not
@@ -74,7 +83,8 @@ INSTALL_GUIDE.md takes you through the installation.
      parsing, Ask on a section sends its parsed text and the image of each
      Figure in it or named in it (and of such a Table or Equation whose
      parsed text is unclear); if full parsing stopped or could not run, Ask
-     on a section sends the section's embedded text and captions Reader can identify (or the
+     on a section sends the section's embedded text and captions the Reader
+     can identify (or the
      section's original page images on scanned pages with no embedded text).
    - The actions of a Figure, Table or Equation (Ask, LaTeX, Export Data)
      send the element's image cut from the page with its caption and the
@@ -86,7 +96,10 @@ INSTALL_GUIDE.md takes you through the installation.
      Research a set question) with the earlier turns, or with the earlier
      answer or the note the conversation starts from, and the source of
      that record from the PDF; for the paper's Summary that source is the
-     text of every page. Retry sends a failed or stopped request again.
+     text of every page. After you clear or repeat the parsing, a follow-up
+     finds its source again by the text, or else reads its saved place on
+     the page, and the answer says so. Retry sends a failed or stopped
+     request again.
    - A request of Translate, Ask, Export Data or a conversation may add one
      more request with more source from the same PDF, which can include
      whole pages of the PDF as images.
@@ -123,11 +136,11 @@ INSTALL_GUIDE.md takes you through the installation.
    with the models you install. Nothing of the paper is sent for them.
 
    Links you click, in a PDF or in Paper Information, open in your web
-   browser. A click on the homepage in About, in the Information dialog,
+   browser. A click on the homepage in About, in Help & About,
    opens its one fixed address, https://hhyang95.com, in your web
    browser.
 
-   User Manual, in the Information dialog, and User Manual and Install
+   User Manual, in Help & About, and User Manual and Install
    Guide, in the Start menu, open in your web browser MANUAL.html and
    INSTALL_GUIDE.html, files installed with the Reader on your PC. They send
    nothing, and a web address in those pages opens only when you click it.
@@ -148,7 +161,8 @@ INSTALL_GUIDE.md takes you through the installation.
    Runtime in the Start menu runs again, downloads the pinned Python packages
    from files.pythonhosted.org and paddle-whl.cdn.bcebos.com and downloads the
    two models from huggingface.co. Package hashes are checked locally against
-   the lock file. Audit compares the local installation report with the shipped
+   the lock file. Audit compares the local installation report with the
+   shipped
    release catalog; Audit makes no network request. The runtime setup sends
    nothing of your papers. The model downloads start at huggingface.co and
    may be redirected to other download hosts that Hugging Face uses.
@@ -212,7 +226,8 @@ INSTALL_GUIDE.md takes you through the installation.
    figures are minimums and a recommendation, not a guarantee for every
    paper or PC.
 
-   AI runtime. Claude Code 2.1.330 or newer, Codex 0.171.0 or newer, or Antigravity CLI 1.5.28 or newer,
+   AI runtime. Claude Code 2.1.330 or newer, Codex 0.171.0 or newer, or
+   Antigravity CLI 1.5.28 or newer,
    installed on your PC and signed in with your own account. The Reader looks
    in each program's installer folder, its npm global package and every
    folder of PATH, and AI Settings lists where it looked. Without one, the

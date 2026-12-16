@@ -18,7 +18,7 @@
   #define AppTitle "YANG Paper Reader"
 #endif
 #ifndef AppVersion
-  #define AppVersion "0.2.6"
+  #define AppVersion "0.2.7"
 #endif
 #ifndef ProductDir
   #error Define ProductDir: the folder of the program to install.
@@ -75,9 +75,6 @@ Filename: "{cmd}"; Parameters: "{code:RuntimeCommand|/C}"; WorkingDir: "{app}"; 
 [Code]
 const
   RuntimeDefault = 'C:\YANG_Paper_Reader_Runtime';
-  { The default of earlier versions, and the marker file the runtime setup writes into a runtime folder. }
-  RuntimeEarlier = 'C:\Reader_Runtime';
-  RuntimeMarker = 'yang-paper-reader-runtime.txt';
   NeededGB = {#InstalledSizeGB};
   BytesPerGB = 1073741824;
   DriveFixed = 3;
@@ -538,15 +535,6 @@ begin
   end;
 end;
 
-{ The runtime folder of an earlier version at its default place is offered first, so that it is not downloaded again. }
-function DefaultRuntimeFolder: String;
-begin
-  if FileExists(RuntimeEarlier + '\' + RuntimeMarker) then
-    Result := RuntimeEarlier
-  else
-    Result := RuntimeDefault;
-end;
-
 procedure InitializeWizard;
 var
   I: Integer;
@@ -558,7 +546,7 @@ begin
     'The path can have at most 60 characters and no spaces. Uninstalling the Reader leaves this folder in place.',
     False, '');
   RuntimePage.Add('');
-  RuntimePage.Values[0] := GetPreviousData('RuntimeFolder', DefaultRuntimeFolder);
+  RuntimePage.Values[0] := GetPreviousData('RuntimeFolder', RuntimeDefault);
   CheckPage := CreateCustomPage(RuntimePage.ID, 'Requirements',
     'Setup checked what {#AppTitle} needs on this PC. Nothing here stops the installation.');
   for I := 0 to 3 do

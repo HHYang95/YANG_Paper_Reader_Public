@@ -1,69 +1,39 @@
 # YANG Paper Reader: Standalone Manual
 
-**Stable Windows release: 0.2.6.** This manual describes the standalone program.
+**Stable Windows release: 0.2.7.** This manual describes the standalone program.
 
-- Start with [README.md](README.md) and [INSTALL_GUIDE.md](INSTALL_GUIDE.md) in the official public repository.
+- Start with [README.md](README.md) and [INSTALL_GUIDE.md](INSTALL_GUIDE.md) in the official public repository. To update an earlier version, read section 6 of the installation guide.
 - Every AI request runs on your own account, through the Claude Code, Codex or Gemini (Antigravity CLI) program you signed in to, and counts on that account.
-- This manual is also installed as MANUAL.html; User Manual, in the Start menu and the Information dialog, opens it in your web browser.
+- This manual is also installed as MANUAL.html, with pictures; User Manual, in the Start menu and Help & About, opens it in your web browser.
 - Read LICENSE.txt, NOTICE.txt and THIRD_PARTY_NOTICES.txt in the program folder; the Setup's script has its own AGPL-3.0-or-later [license](install/COPYING) and [scope](install/LICENSE-SCOPE.md).
 
 ## 1. Open a paper
-
-### Capture and check an image
-
-Choose Capture Area and select a rectangle on one page. Ask shows a preview before you send the question. Open Selected Source to see it again. View Source and an image link in Sources outline the original region. Deleting the card removes its preview.
-
-### Follow a request
-
-The answer card and its window show the model assigned to the request. Changing settings affects future requests. Gemini starts at medium when the model supports it. Retry uses your current settings and updates the same card. It sends a new request and may incur a charge. If later turns depend on the old result, start a new conversation.
-
-### Ask Whole Paper
-
-Choose Ask Whole Paper below the five-sentence summary or press Ctrl+Shift+A. The first request includes your question and text from every page. Reader uses parsed text when ready and embedded text otherwise. If you name a numbered figure or table, Reader can include its original image in that first request after full parsing. Unreadable pages, an image that cannot be uniquely identified, or more than 48 pages and requested images combined can block submission. Use Capture Area for a smaller source. A supplemental request may include page images. Open the answer under Explanation to continue the conversation.
-
-### Reading controls
-
-A blue Fit Width button follows the pane width. Select a zoom level to leave Fit Width. When a page is visible after initial layout, use Capture Area while Background Parsing runs. Drag or choose two corners on one page. Choose Ask or Copy Image. Press Escape to cancel.
-
-### Parsing and notes
-
-If parsing did not start or you cleared this PDF’s parsing data, choose Start Background Parsing in General Settings. Choose Edit Note on a manual highlight or note to add or revise its text. For help, pick a section in the Guide or FAQ.
-
-### Find a paper
-
-Open Recent PDFs and choose Papers to search beyond the recent list. Open a result to resume reading. If a file cannot be opened, the current paper stays available.
-
-### Check a passage
-
-In Parsed Text, use the review filter to find passages that need attention. Choose View Original to check the page and return to the same passage. A review flag can mean the text could not be compared. It does not establish an error.
-
-### Adjust the reading area
-
-Drag a panel divider to adjust the space for reading. As the window narrows, use the panel controls to switch views. Press Ctrl+Shift+F to toggle Focus Mode.
 
 ### Open PDF
 
 Opens and parses a paper.
 
-1. Click Open PDF in the left panel, or press Ctrl+O.
+1. Click Open PDF in the left panel, press Ctrl+O, or drop a PDF on the window.
 2. Choose a PDF from a local folder.
 
 - Preparing Page Layout shows until every page is ready; then you can read.
 - The footer reads Background Parsing, then Tools Ready; the parsing runs on your PC.
+- If parsing did not start, or you cleared this PDF's parsing data, choose Start Background Parsing in General Settings.
 - **Sent:** the DOI, or else the title, first author and year, to Crossref (api.crossref.org); once matched, the journal's name to lab.peptide.ink.
 - **Limit:** a PDF of more than 200 pages, or in a linked or network folder, is not opened.
 - **If it stops:** at Layout Preparation Needs Attention, click Retry Layout, or Continue Without Parsing to read the PDF's own text.
 
 ### Paper Summary
 
-Make Paper Summary requests one summary. Automatic summaries are off by default.
+Summarizes the whole paper.
 
-1. To request summaries automatically, turn on Start the Paper Summary by itself in General Settings.
+1. Click Make Paper Summary in the Summary tab of Assistance & Notes or in the 5-Sentences Summary window.
+2. To have it start by itself for each new PDF, turn on Start Paper Summary Automatically in General Settings. It is off by default.
 
-- The Paper Summary appears as a card under Summary in Assistance & Notes.
-- After the full parsing, one Summary Update checks it and fills what it lacks.
-- **Sent:** every page's text without page images, once per paper; at the Summary Update, the Paper Summary and the parsed text.
-- **Sent:** at the Summary Update, images of Figures the Paper Summary's notes name, and of such Tables or Equations whose parsed text is unclear.
+- The Paper Summary appears as a card under Summary.
+- With the switch on, one Summary Update after the full parsing checks the Paper Summary and fills what it lacks.
+- **Sent:** every page's text without page images: the parsed text after the full parsing, else the PDF's own text.
+- **Sent:** at the Summary Update, the Paper Summary, the parsed text and the images of Figures its notes name, and of such Tables or Equations whose parsed text is unclear.
 - **Limit:** the Paper Summary, the Summary Update and Auto Highlight refuse a paper of more than 48 pages before sending anything.
 
 ## 2. Reopen a paper or open another
@@ -73,11 +43,21 @@ Make Paper Summary requests one summary. Automatic summaries are off by default.
 Reopens a paper where you stopped, with its notes and answers.
 
 1. Click Recent PDFs in the left panel.
-2. Choose a paper, or find one by title, author or file name in Search Recent PDFs.
+2. Choose a paper, or find one in the search field by title, author, year, journal, DOI or file name.
 
 - It lists up to 10 papers, newest first; the search also finds older ones.
 - **Sent:** the lookup of section 1 again; a Paper Summary once tried does not start again by itself.
-- **If it stops:** for File Unavailable, use Open PDF; if the file moved, choose Open Preserved Copy.
+- **If it stops:** for PDF Unavailable, use Open PDF; if the file moved or was replaced, choose Open Preserved Copy.
+- **If it stops:** where the list cannot be read, Reset Paper List starts a new one and keeps the unreadable file.
+
+### Papers
+
+Sorts the papers you opened.
+
+1. In Recent PDFs, click Papers.
+2. Choose a paper to see its details, then Open PDF to switch to it.
+
+- Favorite, Status & Memo keeps your own marks on this PC; Reading Details shows your progress.
 
 ### Open Another PDF
 
@@ -86,8 +66,7 @@ Opens another PDF while one is open.
 1. Drop one PDF file on the window, or use Open PDF or Recent PDFs.
 2. If the Reader is still working, choose Stop Work and Open to stop its running work and open the chosen PDF, or Go Back to keep the current PDF and its work running.
 
-- If parsing remains stopped when you return to a paper, open **Workspace** and choose **Retry Parsing**.
-
+- If parsing remains stopped when you return to a paper, open Workspace and choose Retry Parsing.
 - **Limit:** dragging anything but one PDF file shows Cannot Open This File.
 
 ## 3. Read and move around
@@ -101,8 +80,17 @@ Turns pages and zooms.
 1. Use the Previous page and Next page arrows or the page number box, or scroll.
 2. Choose a zoom from 50% to 200%, or click Fit Width.
 
-- Ctrl+Plus and Ctrl+Minus zoom one step; Ctrl+0 sets Fit Width.
+- Fit Width stays blue while the page follows the width of the window. Ctrl+Plus and Ctrl+Minus zoom one step; Ctrl+0 sets Fit Width.
 - The Reader keeps your page, scroll place and zoom for the next time.
+
+### Panels and Focus Mode
+
+Give the page more room.
+
+1. Drag a panel's edge, or use the button on it to fold the panel away.
+2. Click Focus Mode, or press Ctrl+Shift+F, to hide both panels; do it again to bring them back.
+
+- In a narrow window, Document, Paper and Assistance & Notes at the top switch between the three parts.
 
 ### Contents
 
@@ -112,6 +100,16 @@ Jumps to a part of the paper.
 2. Click Back (Alt+Left), beside the page number, to return.
 
 - Contents lists the PDF's outline, or else the title and sections the layout found, with their pages.
+- The list above it switches to Bookmarks, Figures, Tables or Equations, and to Sections where the PDF has its own outline.
+
+### Bookmarks
+
+Keeps pages to come back to.
+
+1. Click Bookmark in the left panel to mark the page you are on; click Saved to remove the mark.
+2. Choose Bookmarks above the Contents list to see them.
+
+- **If it stops:** where the bookmarks cannot be read, Reset Bookmarks starts a new list and keeps the unreadable file.
 
 ### Find in PDF
 
@@ -126,12 +124,13 @@ Finds words on the pages.
 
 Shows the text the parsing read.
 
-1. After the full parsing, select Parsed Text in the reading toolbar and choose a page.
+1. After the full parsing, click Parsed Text in the reading toolbar and choose a page.
 2. Click Copy Reading to copy a passage's text, its mathematics as LaTeX.
+3. To go through the uncertain passages alone, turn on Only Passages to Check and click Next Passage to Check.
 
-- An uncertain passage offers View Original at its PDF location.
-- When the Reader can isolate a word difference, expand Compare a word that differs in the PDF text layer to see the parsed phrase and the PDF text-layer phrase. Opening this comparison does not change Copy Reading.
-- The PDF text layer can itself contain OCR errors. Use View Original to check the printed word; the comparison is not offered for every mismatch.
+- An uncertain passage offers View Original at its PDF location. Uncertain means the text could not be compared or differs; it does not establish an error.
+- Where the Reader can isolate a word difference, Compare the Differing Word shows the parsed phrase and the phrase of the PDF text layer. Copy Reading stays as it is.
+- The PDF text layer can itself contain OCR errors. Use View Original to check the printed word.
 
 ## 4. Paper Information and the 5-Sentences Summary
 
@@ -156,7 +155,6 @@ Shows the Paper Summary in five sentences.
 
 - A window shows the five sentences as your AI wrote them.
 - After a confirmed sign-in or runtime failure, Retry Paper Summary stands instead of Make Paper Summary.
-- **Sent:** Make Paper Summary sends the parsed text of every page after the full parsing, else every page's text, without page images.
 - **Sent:** Retry Paper Summary sends one new request for this PDF, with the text Make Paper Summary sends.
 - **Limit:** Retry Paper Summary is available once per PDF (NOTICE.txt, item 4).
 - **If it stops:** at Paper Summary Needs Attention, click it, read why, and use the button it offers.
@@ -174,7 +172,7 @@ Translates the selection.
 1. Click Translate.
 
 - A card appears under Translate, in the Answer Language of AI Settings.
-- **Sent:** the selected text with original images cut from the page. A confirmed continuation from one column to another can be split into separate source images. Image boundaries may include short neighboring text on the same line.
+- **Sent:** the selected text with original images cut from the page. A selection that runs from one column to the next can be sent as separate images. An image can include short neighboring text on the same line.
 
 ### Ask
 
@@ -184,10 +182,9 @@ Asks your AI about the selection.
 2. Type your question, or press Tab for the suggested one, and press Enter.
 
 - The answer comes as a card under Explanation; a notice offers Open.
-- The first selection question shows a reminder that Ask may include nearby text or images from the PDF with the selection.
-- **Sent:** your question and selection, plus context the Reader can associate with it. After full parsing this can include parsed passages and related Figure, Table or Equation evidence. It is not always limited to the exact selected words or one paragraph.
-- **Sent:** before full parsing, available nearby text and images can be used instead.
-- Text with a faulty embedded OCR character can differ from the printed page. Compare it with View Original before relying on an answer; a different selection does not repair the original text layer.
+- The first question on a selection shows a reminder that Ask may include nearby text or images from the PDF.
+- **Sent:** your question and selection, with the context that belongs to it: after the full parsing, parsed passages and related Figures, Tables or Equations; before it, nearby text and images.
+- **Limit:** text with a faulty embedded character can differ from the printed page. Compare it with the page before you rely on an answer.
 
 ### Copy
 
@@ -211,9 +208,9 @@ Saves your own note on the selection.
 1. Click Note.
 2. Type the note in Source Note and press Enter.
 
-- The note appears under Notes. Select Edit Note in Request Details to change it.
+- The note appears under Notes. Choose Edit Note in Request Details to change it, or to add one to a highlight.
 
-## 6. Sections, Figures, Tables and Equations
+## 6. Sections, Figures, Tables, Equations and Capture Area
 
 Except for Summary and LaTeX, a request may add one more request with more source from the same PDF; for a Figure, Table or Equation it can include whole pages as images.
 
@@ -226,7 +223,7 @@ Summarizes one section, or answers about it.
 
 - Summary adds a card under Summary; Ask, offered once full parsing finishes or stops, opens Ask About This Source and answers under Explanation.
 - **Sent:** Summary sends the section's text and named Figures' and Tables' text and captions.
-- **Sent:** after the full parsing, Ask sends its parsed text, Figures it holds or names, and images of such Tables or Equations with unclear parsed text; if full parsing stopped or could not run, the section's text and captions Reader can identify instead (or the section's original page images on scanned pages with no embedded text).
+- **Sent:** after the full parsing, Ask sends its parsed text, Figures it holds or names, and images of such Tables or Equations with unclear parsed text; if full parsing stopped or could not run, the section's text and captions the Reader can identify instead (or the section's original page images on scanned pages with no embedded text).
 - **If it stops:** at Section Is Still Being Prepared, wait until every page's layout is ready.
 
 ### Ask on a Figure, Table or Equation
@@ -240,7 +237,7 @@ Asks your AI about one Figure, Table or Equation.
 - The answer comes under Explanation; a small answer box in its corner or beside it opens its answers.
 - Copy Image and Save Image copy or save its picture as cut from the page, and send nothing.
 - **Sent:** its image and caption, the paragraphs that refer to it and those around it, as text and images.
-- Table questions ask the AI to preserve literal identifiers, units, symbols and qualifications, and to leave unclear cells uncertain. This instruction does not verify the generated values; compare them with the original table.
+- **Limit:** the AI is asked to keep a Table's names, units and symbols as printed and to leave unclear cells open. Nothing verifies its values; compare them with the original table.
 - **Limit:** a save into a linked or network folder is refused, and no file is replaced.
 
 ### LaTeX
@@ -261,9 +258,33 @@ Reads a Table into data.
 - A card appears under Others; its Request Details shows the table with Save CSV and Save JSON.
 - **Sent:** the Table's image cut from the page, with the source the request needs.
 
+### Capture Area
+
+Asks about any rectangle of a page.
+
+1. Click Capture Area in the left panel. It works as soon as the page is visible, also while Background Parsing runs.
+2. Drag across one page, or click two opposite corners. Escape cancels.
+3. Click Ask, check the preview and type your question; or click Copy Image.
+
+- Open Selected Source in Request Details to see the image again. View Source outlines the place on the page.
+- Deleting the card removes its image.
+- **Sent:** Ask sends your question and the image of the rectangle.
+
 ## 7. Answers and notes in Assistance & Notes
 
-Only Continue Conversation, New Conversation, Continue Research and Retry send anything here; a request may add one more request with more source from the same PDF.
+Only Ask Whole Paper, Continue Conversation, New Conversation, Continue Research and Retry send anything here; a request may add one more request with more source from the same PDF.
+
+### Ask Whole Paper
+
+Asks your AI about the whole paper.
+
+1. Click Ask Whole Paper in the left panel, or press Ctrl+Shift+A.
+2. Type your question and press Enter.
+
+- The answer comes under Explanation.
+- Name a Figure or Table by its number to include its image in the first request after the full parsing.
+- **Sent:** your question and the text of every page: the parsed text when ready, else the PDF's own text.
+- **Limit:** it is refused where a page has no readable text, an image cannot be identified, or pages and images together are more than 48. Use Capture Area for a smaller source.
 
 ### Request Details
 
@@ -273,6 +294,7 @@ Shows a card's record in the answer window.
 2. Click a card, or Open on a notice.
 
 - The PDF moves to the record's source.
+- The card and its window name the model that runs the request. A change in AI Settings holds for later requests.
 - Copy Markdown, on a completed Explanation, Summary or Translate answer, copies it with its Sources list.
 
 ### Notes
@@ -282,15 +304,24 @@ Lists your notes and highlights in page order.
 1. Click Notes above the list.
 2. Choose All, Written Notes, Manual Highlights or Auto Highlights.
 
+### Export Notes
+
+Saves your written notes and bookmarked pages as text.
+
+1. Under Notes, click Export Notes.
+2. Check the preview, then click Copy Text or Save TXT.
+
+- Selected passages and AI answers are not added.
+
 ### Sources
 
 Shows where an answer's statements come from.
 
-1. Click the folded line under the answer, such as Sources (5) · 1 to check, or a number such as [1].
+1. Click the folded line under the answer, such as Sources (5) · 1 to Check, or a number such as [1].
 2. Click a line or number to jump to its place in the PDF.
 
 - Each line gives the number, kind and page, such as [1] Figure 7 · p. 4, and the start of its quotation.
-- Check in the paper means the Reader could not match the AI's quotation to that page's text: open the page and check it.
+- Check in the Paper means the Reader could not match the AI's quotation to that page's text: open the page and check it.
 - An answer is held for this cause only when none of its sources matched; a cited Figure or Table image counts as matched.
 
 ### Continue Conversation
@@ -301,6 +332,7 @@ Asks a follow-up on the same source.
 2. Type your question and press Enter.
 
 - Continue Research, shown when an answer reports missing source, asks the AI to look further.
+- Answers and their sources are kept apart from the parsing data. After you clear it or parse again, a follow-up finds its source again by the text; where that text has changed, the answer says so.
 - **Sent:** your question with the earlier turns, answer or note and that record's source; for the paper's Summary, every page's text.
 - **If it stops:** at Start a New Conversation, click New Conversation.
 
@@ -317,20 +349,23 @@ Removes a card, a turn or a conversation.
 Sends a failed or stopped request again.
 
 1. Open the card and read the reason.
-2. If the reason names the runtime, check it in AI Settings.
-3. Choose Retry when offered. A failed Paper Summary uses its separate recovery option.
+2. Do what the reason says; if it names the runtime, check AI Settings.
+3. Click Retry. It uses your current settings and updates the same card.
 
-- Cancel requests a stop. Wait for Request Stopped. If the AI queue is paused, check Workspace. Retry is unavailable while a stop remains unconfirmed.
+- A failed Paper Summary has no Retry: use Make Paper Summary, or Retry Paper Summary where it stands.
+- Where later turns depend on the old result, start a new conversation.
+- Cancel requests a stop. Wait for Request Stopped. While a stop is unconfirmed, AI requests are paused: close the Reader and open it again.
 - **Sent:** a new request to the selected AI provider, which may incur a charge.
+- **If it stops:** where the reading records could not be saved, the reason says whether the disk is full, another program is using the file or the file is read-only. The Reader's data folder is `%APPDATA%\YANG Paper Reader`.
 
 ### Reset
 
 Clears this paper's reading records.
 
-1. Click Reset, beside the Assistance & Notes title, then Reset Records.
+1. Click Reset, beside the Assistance & Notes title, then Reset Reading Records.
 
 - What it keeps is in NOTICE.txt, item 5.
-- **If it stops:** if Save Failed or Reset failed shows, read the footer's reason and try again.
+- **If it stops:** read the reason in the footer and try again.
 
 ## 8. Auto Highlight
 
@@ -363,7 +398,7 @@ Saves the paper's overview as an HTML page.
 - **Sent:** nothing; the export works offline and makes no AI request.
 - **If it stops:** if the folder is unavailable, use Choose Folder; if parsing stopped, use Retry Parsing in Workspace.
 
-## 10. AI Settings, General Settings, Information, Workspace and Parsing Data
+## 10. AI Settings, General Settings, Help & About, Workspace and Parsing Data
 
 These send nothing unless a point below says so.
 
@@ -375,9 +410,10 @@ Chooses the AI program, model and answer language.
 2. Choose the Runtime, Model, Effort and Answer Language.
 3. Click Save.
 
-- At startup, the Reader checks installed programs, accounts and model lists. Without saved settings it chooses the newest available GPT Sol, then Claude Sonnet, then Gemini Neon. If none connects, install a supported program, sign in and reopen AI Settings. Reopen AI Settings after a runtime update to refresh the available models and effort levels. A model in the list may still require account access. Flash models are excluded.
-- **Connected** means the program passed the version, account and model list checks. It does not guarantee access to every model. If a request reports a sign-in error, sign in to that selected tool with the intended account, then retry. With several browser accounts, check the account on the sign-in page.
-- **If it stops:** if the runtime is Unavailable, install or update Claude Code, Codex or Gemini (Antigravity CLI) (INSTALL_GUIDE.md, section 2) and sign in.
+- At startup, the Reader checks the installed programs, accounts and model lists. Without saved settings it chooses the newest available GPT Sol, then Claude Sonnet, then Gemini Neon. Flash models are excluded.
+- Connected means the program passed the version, account and model list checks. It does not guarantee access to every model.
+- Reopen AI Settings after you update a program to refresh its models and effort levels.
+- **If it stops:** if the runtime is Unavailable, install or update Claude Code, Codex or Gemini (Antigravity CLI) (INSTALL_GUIDE.md, section 2) and sign in. If a request reports a sign-in error, sign in to that program again with the account you intend to use.
 
 ### General Settings
 
@@ -385,21 +421,22 @@ Sets the text size, the Paper Summary switch and the highlight color.
 
 1. Click General Settings in the footer.
 2. Set the text size from 70 to 130 percent with Smaller and Larger, or Original Size.
-3. Turn Start the Paper Summary by itself on or off.
+3. Turn Start Paper Summary Automatically on or off.
 4. Choose the Default Highlight Color.
 
 - Each choice is kept on this PC.
+- Start Background Parsing prepares the open PDF again after you cleared its parsing data.
 - **Sent:** turning the switch on starts the open paper's Paper Summary where none was tried, or its Summary Update.
 
-### Information
+### Help & About
 
 Holds the Guide, the FAQ and About.
 
-1. Click Information, at the top right.
+1. Click Help & About, at the top right.
 
-- The Guide's topics fold under five headings; in the Guide and the FAQ, opening one closes the one that was open.
+- In the Guide and the FAQ, opening one topic closes the one that was open.
 - Limits and What to Check, under Getting Started, says what parsing and the AI can get wrong and what to check.
-- About names the product, version and developer; his homepage, https://hhyang95.com, opens in your web browser.
+- About names the product, version and developer; the homepage, https://hhyang95.com, opens in your web browser.
 
 ### Workspace
 
@@ -418,5 +455,5 @@ Clears parsing data kept on your PC.
 1. Click Parsing Data in the footer.
 2. Choose Clear Current PDF, Clear Selected or Clear All Parsing Data.
 
-- Original PDFs, notes and conversations stay. You can restart parsing in General Settings or reopen the PDF.
+- Original PDFs, notes, answers and conversations stay. You can restart parsing in General Settings or reopen the PDF.
 - **If it stops:** if parsing or assistance is still active, wait, then clear again.
