@@ -7,7 +7,7 @@ INSTALL_GUIDE.md takes you through the installation.
 
 1. Release status and terms
 
-   This public-edition package is prepared for stable release 0.2.7.
+   This public-edition package is prepared for stable release 0.3.0.
    Consult the official repository and matching GitHub Release for actual
    availability.
    THIRD_PARTY_NOTICES.txt identifies component notices and source access.
@@ -41,6 +41,25 @@ INSTALL_GUIDE.md takes you through the installation.
    command. No paper or question is sent by those checks. A selected model
    may require separate account access. The runtime may retain session
    records under its own settings.
+   - Review OCR Discrepancies Automatically with AI is on by default in
+     General Settings. After fresh local OCR finishes on your PC, the Reader
+     automatically sends bounded cropped images cut from the original PDF
+     for up to 32 detected discrepancy regions (at most 2 batches of 16),
+     together with each region's local OCR text and available PDF text-layer
+     excerpt, to the AI runtime chosen in AI Settings. After an update from
+     an earlier version (0.2.0 to 0.2.7), or once a paper's parsing data
+     expired seven days after it was last opened, the paper is parsed again
+     when you open it, and that fresh parse is reviewed in the same way.
+     Start AI Review or Retry AI Review in Workspace, and Review Remaining
+     Discrepancies in Workspace or Parsed Text, each send up to 2 batches per
+     click, also while the switch is off; Check with AI in Parsed Text sends
+     1 region on demand. Turning the switch off ends automatic checks,
+     including one not yet finished, and Stop AI Review in Workspace stops a
+     running review. Suggestions are stored apart from the original local OCR
+     (document.json) and saved answers, marked AI Suggested · Check Original,
+     and can be restored to the original local OCR with Use Original OCR.
+     When Automatic Paper Summary is also on, automatic discrepancy review
+     finishes before Automatic Summary Update starts.
    - Automatic Paper Summary is off by default. If enabled in General
      Settings, the Reader sends a Paper Summary request by itself for a PDF
      for which no Paper Summary was tried and none exists: when you open it,
@@ -91,7 +110,7 @@ INSTALL_GUIDE.md takes you through the installation.
      paragraphs that refer to it, as text and images. Ask and LaTeX add the
      paragraphs around it, and LaTeX adds, after the full parsing, the
      Equation's parsed text.
-   - On a card in Assistance & Notes, Continue Conversation, New
+   - On a card in Answers & Notes, Continue Conversation, New
      Conversation and Continue Research send your question (Continue
      Research a set question) with the earlier turns, or with the earlier
      answer or the note the conversation starts from, and the source of
@@ -177,12 +196,13 @@ INSTALL_GUIDE.md takes you through the installation.
 
 3. The wait for the page layout
 
-   The first time you open a PDF, the page is dimmed and locked under
-   Preparing Page Layout until the layout of every page is ready. Reading
-   opens then. The full parsing goes on in the background (the footer reads
-   Background Parsing) and ends with Tools Ready. If the layout cannot be
-   prepared, for example because the parser cannot run on your PC, the
-   Reader offers Retry Layout, Continue Without Parsing (to read and ask
+   The first time you open a PDF, the page is dimmed subtly and locked under
+   Preparing Page Layout until local OCR on your PC prepares the layout of
+   every page. Reading opens then, and dimming clears as soon as the page is
+   interactive. The full local OCR parsing goes on in the background (the
+   footer reads Background Parsing) and ends with Tools Ready. If the layout
+   cannot be prepared, for example because the parser cannot run on your PC,
+   the Reader offers Retry Layout, Continue Without Parsing (to read and ask
    with the PDF's own text without full parsing) and Open Another PDF.
 
 
@@ -201,7 +221,7 @@ INSTALL_GUIDE.md takes you through the installation.
 
 5. Reset deletes a paper's notes
 
-   Reset, beside the Assistance & Notes title, deletes the paper's notes and
+   Reset, beside the Answers & Notes title, deletes the paper's notes and
    highlights, its Explanation, Translate and other answers, its Auto
    Highlight set and the places of its answer boxes. It asks first (Reset
    Reading Records, with Cancel as the default). It keeps the Paper

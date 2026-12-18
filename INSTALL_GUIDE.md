@@ -1,6 +1,6 @@
 # Install or update YANG Paper Reader on Windows
 
-**Stable Windows release: 0.2.7.** These instructions apply to the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.2.7) and its Setup, `YANG_Paper_Reader_Setup_0.2.7.exe`. If a version is installed already, go to section 6.
+**Stable Windows release: 0.3.0.** These instructions apply to the matching [official release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/tag/0.3.0) and its Setup, `YANG_Paper_Reader_Setup_0.3.0.exe`. If a version is installed already, go to section 6.
 
 ## 1. Requirements
 
@@ -19,7 +19,7 @@
 - You need no CUDA Toolkit: the runtime setup installs its own CUDA and cuDNN packages.
 - On the GeForce RTX 50 series, this release's parsing packages have not been confirmed.
 - The disk figure is the size of a completed installation; downloads and extraction need temporary space beyond it.
-- The other figures are minimums from the published requirements of Python, CUDA, cuDNN, PaddlePaddle, PaddleOCR-VL, Electron, Claude Code and Codex.
+- The other figures are minimums from the published requirements of Python, CUDA, cuDNN, PaddlePaddle, PaddleOCR-VL, Electron, Claude Code, Codex and Antigravity CLI.
 - Recommended: 12 GB of GPU memory or more, the smallest that PaddleOCR-VL's maintainers report running in their [pinned FAQ](https://github.com/PaddlePaddle/PaddleOCR/issues/16823), and the newest driver.
 
 ## 2. Get what is missing
@@ -61,7 +61,7 @@ nvidia-smi
 Install Claude Code, Codex or Gemini (Antigravity CLI), and sign in.
 
 1. Follow the vendor's current procedure: [Claude Code's native Windows setup](https://code.claude.com/docs/en/setup#install-on-native-windows) or [OpenAI's Codex CLI instructions](https://developers.openai.com/codex/cli/).
-2. For Gemini, install [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli), run agy --version and agy models, and sign in. For the other runtimes, check with `claude --version` or `codex --version`.
+2. For Gemini, install [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli), run `agy --version` and `agy models`, and sign in. For the other runtimes, check with `claude --version` or `codex --version`.
 3. Sign in yourself through the vendor's flow.
 
 - A browser login or desktop application alone does not establish that the Reader finds the command-line tool. A version check alone does not verify sign-in. Open AI Settings to check the account and model list.
@@ -70,13 +70,13 @@ Install Claude Code, Codex or Gemini (Antigravity CLI), and sign in.
 
 ## 3. Install with the Setup
 
-The Setup installs the program for your Windows account and asks for no administrator rights. Take it and this guide only from the official repository and its release page.
+The Setup installs the program for your Windows account and asks for no administrator rights. Take it and this guide only from the official repository and its release page. Before downloading or running Setup, check whether an earlier version is already installed (section 6, "See what is installed") so you keep your existing runtime folder if one is present.
 
-1. The Setup's SHA-256 is 8c4ed58390915b116ca71e5ee41861cada3d8e87171fe90fce48c3c4a2f268b5. In PowerShell, run the two lines below; they download the Setup and start it only when its SHA-256 matches.
+1. The Setup's SHA-256 is e62f909af481720b3972244bbe2c3c177df803c1b189ce44c03cf56046710e5b. In PowerShell, run the two lines below; they download the Setup and start it only when its SHA-256 matches.
 
 ```powershell
-Invoke-WebRequest -UseBasicParsing -Uri https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/download/0.2.7/YANG_Paper_Reader_Setup_0.2.7.exe -OutFile .\YANG_Paper_Reader_Setup_0.2.7.exe
-if ((Get-FileHash .\YANG_Paper_Reader_Setup_0.2.7.exe -Algorithm SHA256).Hash -eq '8c4ed58390915b116ca71e5ee41861cada3d8e87171fe90fce48c3c4a2f268b5') { Start-Process .\YANG_Paper_Reader_Setup_0.2.7.exe } else { Write-Error 'The SHA-256 does not match. Do not run this file.' }
+Invoke-WebRequest -UseBasicParsing -Uri https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/download/0.3.0/YANG_Paper_Reader_Setup_0.3.0.exe -OutFile .\YANG_Paper_Reader_Setup_0.3.0.exe
+if ((Get-FileHash .\YANG_Paper_Reader_Setup_0.3.0.exe -Algorithm SHA256).Hash -eq 'e62f909af481720b3972244bbe2c3c177df803c1b189ce44c03cf56046710e5b') { Start-Process .\YANG_Paper_Reader_Setup_0.3.0.exe } else { Write-Error 'The SHA-256 does not match. Do not run this file.' }
 ```
 
 2. If Windows shows "Windows protected your PC" for a Setup whose SHA-256 matched, choose **More info**, then **Run anyway**.
@@ -120,10 +120,12 @@ Check the Reader once before the first paper.
 Decide what opening a paper may send.
 
 1. Choose a paper you may transmit, and accept the account usage before you open it.
-2. Automatic summaries are off by default. To keep them off, leave **Start Paper Summary Automatically** off in **General Settings**.
-3. Read section 1 of the [manual](MANUAL.md).
+2. Automatic AI discrepancy review (`Review OCR Discrepancies Automatically with AI`) is on by default in **General Settings**. Turn it off before opening a paper if you want local OCR only without automatic AI discrepancy checks.
+3. Automatic summaries are off by default. To keep them off, leave **Start Paper Summary Automatically** off in **General Settings**.
+4. Read section 1 of the [manual](MANUAL.md).
 
-- **Sent:** opening a new PDF, only if you enable the switch, can send every page's text for a Paper Summary.
+- **Sent:** while **Review OCR Discrepancies Automatically with AI** is on, fresh local OCR sends cropped original PDF images with their local OCR text and any PDF text-layer excerpt for up to 32 detected discrepancies (at most 2 batches of 16) to your selected AI account.
+- **Sent:** opening a new PDF, only if you enable **Start Paper Summary Automatically**, can send every page's text for a Paper Summary.
 - **Sent:** then parsed text and selected source images for a Summary Update, both through your own AI account.
 - **Sent:** bibliographic details go to public lookup services.
 
@@ -164,19 +166,20 @@ A new version's Setup installs over the earlier one, from 0.2.0 on. You do not u
 1. Close the Reader.
 2. Open the [latest release](https://github.com/HHYang95/YANG_Paper_Reader_Public/releases/latest). Download and start its Setup with the two PowerShell lines in section 3 of that release's own guide.
 3. On **Parsing Runtime Folder**, keep the folder the Setup proposes: the one you chose before.
-4. On **Requirements**, clear the box **Set up the parsing runtime at the end of Setup** if the Reader parses papers now. The runtime and the papers it has parsed then stay usable as they are.
-5. On **Ready to Install**, check the runtime folder and click **Install**.
+4. On **Requirements**, clear the box **Set up the parsing runtime at the end of Setup** if the Reader parses papers now. Setup then keeps the existing 11 GB runtime folder and, when it can confirm Python, the GPU and that folder, runs a quick link refresh (`--profile-only`) so the 0.3.0 program connects to it without downloading packages or models again.
+5. On **Ready to Install**, check the runtime folder. With the box cleared, **Runtime setup** reads "Refreshes the runtime link only". If it reads "Does not run", Setup could not confirm Python, the GPU or the kept runtime folder: install anyway, then run **Set Up Parsing Runtime** from the Start menu before you parse. Click **Install**.
 6. Start the Reader from the Start menu. **About**, in Help & About, names the version.
 
 | Part | Where it is | What the update does |
 | --- | --- | --- |
-| The program | `%LOCALAPPDATA%\Programs\YANG_Paper_Reader`, unless you chose another folder | Writes the new files over the old ones; the program's link to the runtime stays |
+| The program | `%LOCALAPPDATA%\Programs\YANG_Paper_Reader`, unless you chose another folder | Writes the new files over the old ones and refreshes the program's link to the runtime (`--profile-only`) when step 5 reads "Refreshes the runtime link only" |
 | The parsing runtime: Python packages and OCR models, about 11 GB | The runtime folder you chose | Keeps it |
-| Notes, answers, settings and parsing data | `%APPDATA%\YANG Paper Reader` | Keeps them |
+| Notes, answers, settings and parsing data | `%APPDATA%\YANG Paper Reader` | Keeps them; previously parsed papers parse again locally with the 0.3.0 parser when opened, and are then reviewed by AI as described below |
 | Python, the NVIDIA driver and your AI tool | Their own places | Leaves them alone |
 
-- 0.2.7 uses the same parsing packages and models as 0.2.0 to 0.2.6, so an update from one of these needs no runtime setup.
-- Keep the box checked if parsing fails now. The runtime setup then checks the packages, the models and the GPU again and downloads only what is missing or damaged. After it, the Reader parses each paper again when you open it.
+- 0.3.0 uses the same parsing packages and models as 0.2.0 to 0.2.7, so an update from one of these does not download the runtime again. Because 0.3.0 updates the local parser normalizer, Setup refreshes the runtime profile link, as step 5 shows, and the Reader parses previously parsed papers locally when you next open them, while your notes, highlights and answers stay intact.
+- **Sent:** while **Review OCR Discrepancies Automatically with AI** is on in General Settings, the default, each of these new parses is followed by the automatic AI discrepancy review, which sends up to 32 discrepancy crops with their text to your AI account. Turn the switch off before you reopen papers if you do not want this.
+- Check the box **Set up the parsing runtime at the end of Setup** if parsing fails now. The runtime setup then checks the packages, the models and the GPU again and downloads only what is missing or damaged. After it, the Reader parses each paper again when you open it, and that new parse is reviewed by AI as the bullet above says.
 - The row on disk space counts a full new installation. In an update, keep the proposed runtime folder whatever that row says.
 - **Limit:** do not delete, move or rename the runtime folder. Without it, the packages and models are downloaded again.
 
@@ -194,7 +197,7 @@ You need this only to repair a damaged program folder.
 
 1. Write down the runtime folder that the line above shows.
 2. Uninstall **YANG Paper Reader** from the list of installed apps in Windows Settings. Your data and the runtime folder stay.
-3. Run the new Setup and enter that runtime folder on **Parsing Runtime Folder**. Keep the box checked: the runtime setup then connects the folder to the program again.
+3. Run the new Setup and enter that runtime folder on **Parsing Runtime Folder**. Check the box **Set up the parsing runtime at the end of Setup**: the runtime setup then connects the folder to the program again. After it, the Reader parses each paper again when you open it, and while **Review OCR Discrepancies Automatically with AI** is on, each new parse is reviewed by AI as the Sent bullet of this section says.
 
 ## 7. Uninstall
 

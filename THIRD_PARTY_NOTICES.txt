@@ -48,13 +48,14 @@ install/LICENSE-SCOPE.md.
 
 Separately acquired components
 
-System Python, the NVIDIA driver, the parsing environment/models and Claude
-Code/Codex are not bundled. Each keeps its own vendor/upstream terms. The
-documented parser profile acquires locked PaddlePaddle GPU 3.3.1,
-PaddleOCR/PaddleX 3.7.0, NVIDIA runtime packages, and fixed-revision
-PaddleOCR-VL-1.6 and PP-DocLayoutV3 models. Installation guides identify their
-sources and the user's account responsibility. This notice does not relicense
-them or claim a complete installed-artifact audit of a user's environment.
+System Python, the NVIDIA driver, the parsing environment/models, Claude
+Code, Codex and Antigravity CLI are not bundled. Each keeps its own
+vendor/upstream terms. The documented parser profile acquires locked
+PaddlePaddle GPU 3.3.1, PaddleOCR/PaddleX 3.7.0, NVIDIA runtime packages,
+and fixed-revision PaddleOCR-VL-1.6 and PP-DocLayoutV3 models. Installation
+guides identify their sources and the user's account responsibility. This
+notice does not relicense them or claim a complete installed-artifact audit
+of a user's environment.
 
 Evidence limits
 

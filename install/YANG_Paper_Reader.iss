@@ -10,6 +10,8 @@
 ; it can never be taken for the real one.
 ; Silent use: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SKIPRUNTIME=1 runs no runtime setup,
 ; starts nothing and shows no message box; each requirement check is written to the Setup log.
+; /PROFILEONLY=1 leaves the full runtime setup unchecked while permitting the lightweight
+; runtime link refresh (--profile-only) when updating an existing installation and runtime.
 
 #ifndef AppIdValue
   #define AppIdValue "YANG.PaperReader"
@@ -18,7 +20,7 @@
   #define AppTitle "YANG Paper Reader"
 #endif
 #ifndef AppVersion
-  #define AppVersion "0.2.7"
+  #define AppVersion "0.3.0"
 #endif
 #ifndef ProductDir
   #error Define ProductDir: the folder of the program to install.
@@ -71,6 +73,7 @@ Type: files; Name: "{app}\resources\runtime\runtime.json*"
 
 [Run]
 Filename: "{cmd}"; Parameters: "{code:RuntimeCommand|/C}"; WorkingDir: "{app}"; StatusMsg: "Setting up the parsing runtime. The runtime setup downloads Python packages and models, which can take a long time."; Check: RuntimeWanted; BeforeInstall: RuntimeStarting; AfterInstall: RuntimeFinished; Flags: logoutput; OnLog: RuntimeLine
+Filename: "{cmd}"; Parameters: "{code:ProfileRefreshCommand|/C}"; WorkingDir: "{app}"; StatusMsg: "Refreshing the parsing runtime link for this update..."; Check: ProfileRefreshWanted; BeforeInstall: ProfileRefreshStarting; AfterInstall: ProfileRefreshFinished; Flags: logoutput; OnLog: RuntimeLine
 
 [Code]
 const
@@ -104,6 +107,11 @@ begin
   Result := ExpandConstant('{param:SKIPRUNTIME|0}') = '1';
 end;
 
+function ForceProfileOnly: Boolean;
+begin
+  Result := ExpandConstant('{param:PROFILEONLY|0}') = '1';
+end;
+
 function RuntimeDir(Param: String): String;
 begin
   Result := Trim(RuntimePage.Values[0]);
@@ -115,6 +123,11 @@ end;
 function RuntimeCommand(Param: String): String;
 begin
   Result := Param + ' ""' + ExpandConstant('{app}') + '\resources\backend\setup_runtime.cmd" "' + RuntimeDir('') + '""';
+end;
+
+function ProfileRefreshCommand(Param: String): String;
+begin
+  Result := Param + ' ""' + ExpandConstant('{app}') + '\resources\backend\setup_runtime.cmd" --profile-only "' + RuntimeDir('') + '""';
 end;
 
 { The bounds of the runtime folder: an absolute path on a local fixed
@@ -439,7 +452,7 @@ begin
   CheckDisk;
   if not BoxSet then
   begin
-    RuntimeBox.Checked := PythonOk and GpuOk and not SkipRuntime;
+    RuntimeBox.Checked := PythonOk and GpuOk and (not SkipRuntime) and (not ForceProfileOnly);
     BoxSet := True;
   end;
   Checked := True;
@@ -456,7 +469,20 @@ end;
 { The runtime setup at the end: today's setup_runtime.cmd, its lines shown and logged, its last line read. }
 function RuntimeWanted: Boolean;
 begin
-  Result := RuntimeBox.Checked and not SkipRuntime;
+  Result := RuntimeBox.Checked and (not SkipRuntime);
+end;
+
+{ When updating an installed Reader with the runtime setup box cleared, refresh only runtime.json
+  against the existing runtime folder so updated normalizer/backend files connect without redownloading. }
+function ExistingRuntimeProfileRefreshable: Boolean;
+begin
+  Result := FileExists(AddBackslash(WizardDirValue) + 'resources\runtime\runtime.json') and
+            FileExists(AddBackslash(RuntimeDir('')) + 'yang-paper-reader-runtime.txt');
+end;
+
+function ProfileRefreshWanted: Boolean;
+begin
+  Result := (not RuntimeWanted) and (not SkipRuntime) and PythonOk and GpuOk and ExistingRuntimeProfileRefreshable;
 end;
 
 procedure RuntimeStarting;
@@ -465,6 +491,14 @@ begin
   LastLine := '';
   FailedReason := '';
   Log('Runtime setup: started for ' + RuntimeDir('') + '.');
+end;
+
+procedure ProfileRefreshStarting;
+begin
+  RuntimeState := 'profile failed';
+  LastLine := '';
+  FailedReason := '';
+  Log('Runtime profile refresh: started for ' + RuntimeDir('') + '.');
 end;
 
 procedure RuntimeLine(const S: String; const Error, FirstLine: Boolean);
@@ -496,6 +530,13 @@ begin
   Log('Runtime setup: finished, ' + RuntimeState + '.');
 end;
 
+procedure ProfileRefreshFinished;
+begin
+  if LastLine = 'Profile ready.' then
+    RuntimeState := 'profile ready';
+  Log('Runtime profile refresh: finished, ' + RuntimeState + '.');
+end;
+
 { What to do stands in the page's text; the runtime setup's last lines and the log places, which can
   be long, stand below it in a read-only box that scrolls. }
 procedure ShowResult;
@@ -503,10 +544,10 @@ var
   Text, Details: String;
 begin
   Details := '';
-  if RuntimeState = 'ready' then
+  if (RuntimeState = 'ready') or (RuntimeState = 'profile ready') then
     Text := '{#AppTitle} is installed, and its parsing runtime is ready.' + #13#10#13#10 +
       'Start the Reader from the Start menu.'
-  else if RuntimeState = 'failed' then
+  else if (RuntimeState = 'failed') or (RuntimeState = 'profile failed') then
   begin
     Text := '{#AppTitle} is installed, but the parsing runtime is not ready.' + #13#10#13#10 +
       'After you fix the cause shown below, run Set Up Parsing Runtime from the Start menu, or run this Setup again.';
@@ -618,6 +659,8 @@ begin
     'Runtime setup:' + NewLine + Space;
   if RuntimeWanted then
     Result := Result + 'Runs at the end of Setup.'
+  else if ProfileRefreshWanted then
+    Result := Result + 'Refreshes the runtime link only (keeps existing packages and models).'
   else
     Result := Result + 'Does not run.';
 end;
@@ -638,6 +681,8 @@ begin
       RunChecks;
     if RuntimeWanted then
       Log('Runtime folder: ' + RuntimeDir('') + '. The runtime setup runs at the end.')
+    else if ProfileRefreshWanted then
+      Log('Runtime folder: ' + RuntimeDir('') + '. The runtime link refreshes at the end (--profile-only).')
     else
       Log('Runtime folder: ' + RuntimeDir('') + '. The runtime setup does not run.');
     Log('Set Up Parsing Runtime runs: ' + ExpandConstant('{cmd}') + ' ' + RuntimeCommand('/K'));

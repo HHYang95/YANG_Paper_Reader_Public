@@ -1,8 +1,8 @@
 # YANG Paper Reader: Standalone Manual
 
-**Stable Windows release: 0.2.7.** This manual describes the standalone program.
+**Stable Windows release: 0.3.0.** This manual describes the standalone program.
 
-- Start with [README.md](README.md) and [INSTALL_GUIDE.md](INSTALL_GUIDE.md) in the official public repository. To update an earlier version, read section 6 of the installation guide.
+- Start with [README.md](README.md) and [INSTALL_GUIDE.md](INSTALL_GUIDE.md) in the official public repository. To update from an earlier version (0.2.0 to 0.2.7), read section 6 of the installation guide.
 - Every AI request runs on your own account, through the Claude Code, Codex or Gemini (Antigravity CLI) program you signed in to, and counts on that account.
 - This manual is also installed as MANUAL.html, with pictures; User Manual, in the Start menu and Help & About, opens it in your web browser.
 - Read LICENSE.txt, NOTICE.txt and THIRD_PARTY_NOTICES.txt in the program folder; the Setup's script has its own AGPL-3.0-or-later [license](install/COPYING) and [scope](install/LICENSE-SCOPE.md).
@@ -13,13 +13,14 @@
 
 Opens and parses a paper.
 
-1. Click Open PDF in the left panel, press Ctrl+O, or drop a PDF on the window.
+1. Click Open PDF, press Ctrl+O, or drop a PDF on the window.
 2. Choose a PDF from a local folder.
 
 - Preparing Page Layout shows until every page is ready; then you can read.
-- The footer reads Background Parsing, then Tools Ready; the parsing runs on your PC.
-- If parsing did not start, or you cleared this PDF's parsing data, choose Start Background Parsing in General Settings.
+- The footer reads Background Parsing, then Tools Ready; Background Parsing runs local OCR on your PC.
+- If parsing did not start, or you cleared this PDF's parsing data, choose Start Background Parsing in Workspace or General Settings.
 - **Sent:** the DOI, or else the title, first author and year, to Crossref (api.crossref.org); once matched, the journal's name to lab.peptide.ink.
+- **Sent:** after the full parsing, while Review OCR Discrepancies Automatically with AI is on in General Settings (the default), up to 32 detected discrepancy crops with their OCR text and any PDF text-layer excerpt go to the runtime chosen in AI Settings; see General Settings in section 10.
 - **Limit:** a PDF of more than 200 pages, or in a linked or network folder, is not opened.
 - **If it stops:** at Layout Preparation Needs Attention, click Retry Layout, or Continue Without Parsing to read the PDF's own text.
 
@@ -27,7 +28,7 @@ Opens and parses a paper.
 
 Summarizes the whole paper.
 
-1. Click Make Paper Summary in the Summary tab of Assistance & Notes or in the 5-Sentences Summary window.
+1. Click Make Paper Summary in the Summary tab of Answers & Notes or in the 5-Sentences Summary window.
 2. To have it start by itself for each new PDF, turn on Start Paper Summary Automatically in General Settings. It is off by default.
 
 - The Paper Summary appears as a card under Summary.
@@ -42,11 +43,12 @@ Summarizes the whole paper.
 
 Reopens a paper where you stopped, with its notes and answers.
 
-1. Click Recent PDFs in the left panel.
+1. Click Recent PDFs.
 2. Choose a paper, or find one in the search field by title, author, year, journal, DOI or file name.
 
 - It lists up to 10 papers, newest first; the search also finds older ones.
 - **Sent:** the lookup of section 1 again; a Paper Summary once tried does not start again by itself.
+- **Sent:** after an update from an earlier version (0.2.0 to 0.2.7), or once a paper's parsing data expired seven days after it was last opened, the paper is parsed again when you open it, and that new parse is reviewed by AI as in section 1 while the switch is on.
 - **If it stops:** for PDF Unavailable, use Open PDF; if the file moved or was replaced, choose Open Preserved Copy.
 - **If it stops:** where the list cannot be read, Reset Paper List starts a new one and keeps the unreadable file.
 
@@ -71,7 +73,7 @@ Opens another PDF while one is open.
 
 ## 3. Read and move around
 
-Nothing here is sent; a web link you click in the PDF opens in your web browser.
+Nothing here is sent, except Check with AI and Review Remaining Discrepancies in Parsed Text; a web link you click in the PDF opens in your web browser.
 
 ### Reading toolbar
 
@@ -88,9 +90,11 @@ Turns pages and zooms.
 Give the page more room.
 
 1. Drag a panel's edge, or use the button on it to fold the panel away.
-2. Click Focus Mode, or press Ctrl+Shift+F, to hide both panels; do it again to bring them back.
+2. Click Focus Mode or press Ctrl+Shift+F to hide both panels. Choose Restore Panels or use the shortcut again to bring them back.
 
-- In a narrow window, Document, Paper and Assistance & Notes at the top switch between the three parts.
+- Ask Whole Paper and Capture Area move above the PDF. When an answer is available, the strip below the page gives you a preview and Open Window. You can leave the answer window open while switching modes.
+
+- In a narrow window, Document, Paper and Answers & Notes at the top switch between the three parts.
 
 ### Contents
 
@@ -99,8 +103,8 @@ Jumps to a part of the paper.
 1. Click an entry under Contents in the left panel, or a link in the PDF.
 2. Click Back (Alt+Left), beside the page number, to return.
 
-- Contents lists the PDF's outline, or else the title and sections the layout found, with their pages.
-- The list above it switches to Bookmarks, Figures, Tables or Equations, and to Sections where the PDF has its own outline.
+- Contents lists the title and sections local parsing detected, with their pages, aligned with the section buttons on the pages (or the PDF's readable outline while layout is still preparing).
+- The list above it switches to PDF Outline (when the PDF has a readable outline of its own), Bookmarks, Figures, Tables or Equations.
 
 ### Bookmarks
 
@@ -130,7 +134,10 @@ Shows the text the parsing read.
 
 - An uncertain passage offers View Original at its PDF location. Uncertain means the text could not be compared or differs; it does not establish an error.
 - Where the Reader can isolate a word difference, Compare the Differing Word shows the parsed phrase and the phrase of the PDF text layer. Copy Reading stays as it is.
+- When Review OCR Discrepancies Automatically with AI is on in General Settings, your selected AI model checks detected OCR discrepancies after fresh local parsing. Suggestions are marked AI Suggested · Check Original, keep Original Local OCR and PDF Text Layer provenance, and can be restored per passage with Use Original OCR or per paper with Use Original OCR for All. Unreadable regions stay held as Unreadable in Original · Source Hold.
+- Click Check with AI on any passage to review that single region on demand with your selected AI model; click Cancel while it runs to stop it.
 - The PDF text layer can itself contain OCR errors. Use View Original to check the printed word.
+- **Sent:** Check with AI sends one passage's crop with its OCR text and any PDF text-layer excerpt; Review Remaining Discrepancies sends up to 2 batches of 16 crops with their text per click, also while the automatic switch is off.
 
 ## 4. Paper Information and the 5-Sentences Summary
 
@@ -150,7 +157,7 @@ Shows the paper's details, citations and metrics.
 
 Shows the Paper Summary in five sentences.
 
-1. Click 5-Sentences Summary, below Paper Information.
+1. Click 5-Sentences Summary below Paper Information to open it.
 2. Where no Paper Summary is completed, queued or running, click Make Paper Summary.
 
 - A window shows the five sentences as your AI wrote them.
@@ -270,7 +277,7 @@ Asks about any rectangle of a page.
 - Deleting the card removes its image.
 - **Sent:** Ask sends your question and the image of the rectangle.
 
-## 7. Answers and notes in Assistance & Notes
+## 7. Answers and notes in Answers & Notes
 
 Only Ask Whole Paper, Continue Conversation, New Conversation, Continue Research and Retry send anything here; a request may add one more request with more source from the same PDF.
 
@@ -291,9 +298,13 @@ Asks your AI about the whole paper.
 Shows a card's record in the answer window.
 
 1. Choose Summary, Explanation, Translate, Notes or Others above the list, or type in Search Answers and Notes.
-2. Click a card, or Open on a notice.
+2. Click an answer card to open it. Click the same card to close the window without moving the PDF. Click a different answer to switch within the window.
+3. Shift-click a card or press Shift+Enter on it to read its answer without moving the PDF. Use the list in the window header to switch between available answers.
+4. Use the Back and Forward arrows beside Close to revisit the answers and notes you opened, without moving the PDF. The last 50 visits stay available until you change papers or exit.
 
-- The PDF moves to the record's source.
+- Clicking the card itself also previews its location when it has one. A whole-paper card leaves your page in place.
+- View Source takes you to the source. On a whole-paper answer, choose a numbered page link to inspect that citation. Use Back to return to your reading position.
+- When a saved image is available, choose Enlarge Source to inspect it and Back to Answer to return. Enlargement uses the same image.
 - The card and its window name the model that runs the request. A change in AI Settings holds for later requests.
 - Copy Markdown, on a completed Explanation, Summary or Translate answer, copies it with its Sources list.
 
@@ -340,7 +351,7 @@ Asks a follow-up on the same source.
 
 Removes a card, a turn or a conversation.
 
-1. Click Delete Card, Delete Turn or Delete Conversation.
+1. Choose Delete at the bottom right of the card. For a conversation this deletes the whole conversation. In the answer window, choose Delete Card, Delete Turn or Delete Conversation as appropriate.
 
 - It asks once where text would be lost; a failed, held or canceled card goes at once.
 
@@ -362,7 +373,7 @@ Sends a failed or stopped request again.
 
 Clears this paper's reading records.
 
-1. Click Reset, beside the Assistance & Notes title, then Reset Reading Records.
+1. Click Reset, beside the Answers & Notes title, then Reset Reading Records.
 
 - What it keeps is in NOTICE.txt, item 5.
 - **If it stops:** read the reason in the footer and try again.
@@ -406,7 +417,7 @@ These send nothing unless a point below says so.
 
 Chooses the AI program, model and answer language.
 
-1. Click AI Settings in the footer.
+1. Open Settings and choose AI Settings.
 2. Choose the Runtime, Model, Effort and Answer Language.
 3. Click Save.
 
@@ -417,16 +428,21 @@ Chooses the AI program, model and answer language.
 
 ### General Settings
 
-Sets the text size, the Paper Summary switch and the highlight color.
+Set the text size, window sizes, automatic summary, highlight color and automatic AI discrepancy review.
 
-1. Click General Settings in the footer.
-2. Set the text size from 70 to 130 percent with Smaller and Larger, or Original Size.
+1. Open Settings and choose General Settings.
+2. Set the text size from 80 to 120 percent with Smaller and Larger, or Original Size.
 3. Turn Start Paper Summary Automatically on or off.
 4. Choose the Default Highlight Color.
+5. Turn Review OCR Discrepancies Automatically with AI on or off (on by default).
+6. In Default Window Sizes, enter the width and height for the Reader or answer window. Choose Save and Apply. Restore Size reapplies those dimensions.
+
+The answer window starts at 780 pixels high where space permits. The Reader starts at 1760 × 960 when space permits. The left and right panels start at 330 and 420 pixels at the original text size. On smaller screens, use the pane switcher to bring Answers & Notes back into view.
 
 - Each choice is kept on this PC.
-- Start Background Parsing prepares the open PDF again after you cleared its parsing data.
-- **Sent:** turning the switch on starts the open paper's Paper Summary where none was tried, or its Summary Update.
+- Start Background Parsing runs local OCR on this PC for the open PDF after you cleared its parsing data.
+- **Sent:** turning Start Paper Summary Automatically on starts the open paper's Paper Summary where none was tried, or its Summary Update.
+- **Sent:** with Review OCR Discrepancies Automatically with AI on, fresh local OCR sends bounded original PDF image crops with their local OCR text and any PDF text-layer excerpt for up to 32 detected discrepancies (at most 2 batches of 16) to the runtime chosen in AI Settings. After an update from an earlier version (0.2.0 to 0.2.7), a paper parsed by that version is parsed again when you open it and reviewed the same way. Turning the switch off ends automatic checks, including one not yet finished; the manual actions in Workspace and Parsed Text stay available.
 
 ### Help & About
 
@@ -444,16 +460,19 @@ Shows the work on the open paper.
 
 1. Click the status at the left of the footer.
 
-- It lists Background Parsing, Request Queue, Automatic Summary Update, Highlight Passes and Auto Highlight.
-- **Sent:** after Retry Parsing completes, the Summary Update while the switch is on; the lookup of section 1 may run again.
+- It lists Background Parsing (local OCR on this PC), AI Discrepancy Review, Request Queue, Automatic Summary Update, Highlight Passes and Auto Highlight.
+- After clearing parsing data for the open PDF, click Start Background Parsing in Workspace or General Settings.
+- While AI Discrepancy Review runs, click Stop AI Review to stop it; when a review cap is reached, click Review Remaining Discrepancies to review the next group.
+- **Sent:** Start AI Review, Retry AI Review and Review Remaining Discrepancies each send up to 2 batches of 16 discrepancy crops with their text per click, also while the automatic switch is off.
+- **Sent:** after Retry Parsing or Start Background Parsing completes, automatic AI discrepancy review (when on) and Automatic Summary Update (when on) run in order; the lookup of section 1 may run again.
 - **If it stops:** at Parsing Needs Attention, read the reason in Workspace and click Retry Parsing.
 
 ### Parsing Data
 
-Clears parsing data kept on your PC.
+Clears local OCR parsing data and AI discrepancy review data kept on your PC.
 
-1. Click Parsing Data in the footer.
+1. Open Settings and choose Parsing Data.
 2. Choose Clear Current PDF, Clear Selected or Clear All Parsing Data.
 
-- Original PDFs, notes, answers and conversations stay. You can restart parsing in General Settings or reopen the PDF.
+- Original PDFs, notes, answers and conversations stay. You can restart parsing in Workspace or General Settings, or reopen the PDF.
 - **If it stops:** if parsing or assistance is still active, wait, then clear again.
